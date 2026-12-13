@@ -3,19 +3,18 @@
 A menu-bar dashboard for subscription and renewal reminders — with no
 network, no account, no key, and no data leaving your machine. The menu bar
 shows the nearest renewal (e.g. "⏰ 3天 · 视频会员", or a warning when
-something is due today or overdue). The panel lists every subscription
-sorted by days left, with monthly and yearly totals per currency, and sends
-a local desktop notification 7, 3 and 1 days before each renewal (plus on
-the due day itself). After time offline, only the most recent applicable
-reminder is sent per subscription. Tap 编辑 on a personal entry to change
-its details. Changing the renewal date starts a new reminder cycle.
+something is due today or overdue). The panel groups renewals by date — overdue,
+due today or within seven days, and later — and shows monthly and yearly
+totals per currency. Local notifications arrive 7, 3 and 1 days before a
+renewal and on the due date.
 
-Add a subscription in the panel: name, renewal date, price, currency
-(CNY / USD) and cycle (monthly / yearly / one-off). Tap 续费 on a
-monthly/yearly item to move its date forward one cycle (January 31 renews
-to February 28); tap 删除 twice to remove it. The add form folds away
-behind a button so the list stays in view. Export CSV saves the current
-list as a UTF-8 CSV (with BOM, so Excel on Windows opens Chinese
+To add a subscription, enter its name, renewal date, price, currency
+(CNY or USD) and cycle (monthly, yearly or one-off). Collapse the form to
+see more renewals. Open the ··· menu and choose 续费 to advance a monthly
+or yearly renewal by one cycle (January 31 renews to February 28). To
+remove a subscription, choose 删除 and then 确认删除.
+
+Export CSV saves the current list as a UTF-8 CSV (with BOM, so Excel on Windows opens Chinese
 correctly) to a location you pick in a save dialog — a one-off export, not
 a sync.
 
