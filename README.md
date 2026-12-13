@@ -1,4 +1,12 @@
-# Subscriptions · 订阅提醒 for Metrix.Bar
+# Subscriptions · 订阅提醒
+
+## 中文
+
+菜单栏订阅提醒：把视频会员、云服务器等续费记下来，菜单栏显示最近到期的一项，面板按到期分组并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。不联网、无账号，数据只存本机。
+
+**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、续费日期、价格、币种和周期即可添加；行内 ··· 菜单可续费、编辑、删除；可导出 CSV。自带示例数据，一键清空。
+
+## English
 
 A menu-bar dashboard for subscription and renewal reminders — with no
 network, no account, no key, and no data leaving your machine. The menu bar
