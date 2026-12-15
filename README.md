@@ -4,9 +4,11 @@
 
 菜单栏订阅提醒：把视频会员、云服务器、域名等续费记下来，菜单栏显示最近到期的一项，面板按到期分组、显示每项的剩余价值，并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。不联网、无账号，数据只存本机。
 
-**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、到期日、价格、币种、周期、分类、类型和续费方式即可添加；到期日可直接手动输入（如 `2028-01-06`），也可用年份/月份下拉、+1年/+5年 快捷跳转或日历选择，选几年后的日期不用一个月一个月翻。行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
+**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、关联账号（选填，记这个会员绑的邮箱/手机号，同名订阅靠它区分）、到期日、价格、币种、周期、分类、类型和续费方式即可添加；到期日可直接手动输入（如 `2028-01-06`，也认 `2028/1/6`），或点旁边日历选，选几年后的日期不用一个月一个月翻。搜索可按名称或关联账号搜，列表和到期通知都会显示账号。行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
 
-**v1.5.1 修复**：到期日支持手动输入、年份/月份下拉和 +1年/+5年 快捷跳转（此前日历只能逐月翻，选远期日期很麻烦）。
+**v1.5.2**：日期简化为手动输入 + 日历按钮（去掉和输入框重复的年份/月份下拉与快捷按钮）；新增「关联账号」字段（邮箱/手机号，选填），列表显示、可搜索、CSV 导入导出带上、通知带账号，旧数据自动补空值。
+
+**v1.5.1 修复**：到期日支持手动输入（此前日历只能逐月翻，选远期日期很麻烦）。
 
 **v1.5.0 新增**：
 
@@ -34,14 +36,15 @@ per currency. Local notifications arrive 7, 3 and 1 days before a
 renewal and on the due date; trial reminders say to cancel if you do
 not want to pay, and auto-renew items say they charge automatically.
 
-To add a subscription, enter its name, renewal date (type it directly,
-e.g. `2028-01-06`, use the year/month dropdowns and +1/+5 year jumps, or
-pick from the calendar — no more paging month by month for far-off
-dates), price, currency
+To add a subscription, enter its name, linked account (optional — the
+email or phone the membership is bound to, so same-name items stay
+distinguishable), renewal date (type it directly, e.g. `2028-01-06` or
+`2028/1/6`, or pick from the calendar beside it — no more paging month
+by month for far-off dates), price, currency
 (CNY, USD, EUR, HKD, JPY, GBP, TWD, KRW, AUD, CAD, SGD), cycle
 (weekly, monthly, quarterly, yearly, custom days, or one-off), category
 （会员 / VPS / 域名 / 软件 / 其他）, type (renewal or trial) and renewal mode
-(manual or auto-renew). Search by name, filter by category, and sort by
+(manual or auto-renew). Search by name or linked account, filter by category, and sort by
 due date, price or name from the toolbar. Open the ··· menu to edit,
 renew (advance one cycle; renewing a trial converts it to paid) or
 delete an item.
@@ -90,9 +93,13 @@ No key, no login, no setup.
 
 ## Version history
 
-- **1.5.1** — Date can be typed manually (2028-01-06) with year/month
-  dropdowns and +1/+5 year jumps; the calendar alone only paged one
-  month at a time.
+- **1.5.2** — Date entry simplified to type-it + calendar button
+  (year/month dropdowns and jump buttons removed as duplicates); new
+  optional linked-account field (email/phone) shown in the list,
+  searchable, in CSV import/export and in notifications. Old data
+  upgrades in place.
+- **1.5.1** — Date can be typed manually (2028-01-06); the calendar
+  alone only paged one month at a time.
 - **1.5.0** — Weekly/quarterly/custom cycles; 11 currencies; categories
   with filter; remaining value per item; CSV import (reads back exports,
   old format too); search and sort; trial-end reminders; auto-renew flag.

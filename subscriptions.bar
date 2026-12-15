@@ -1,14 +1,14 @@
-<bar protocol-version="0" version="1.5.1" id="subscriptions" title="Subscriptions · 订阅提醒"
-     category="productivity" description="订阅提醒看板：会员、VPS、域名等续费记在本机，菜单栏显示最近到期，剩余价值、分类筛选、搜索排序、试用期提醒、CSV 导入导出，提前 7、3、1 天和到期当天本地通知，不联网、数据不出本机。Subscription and renewal reminders on your machine: remaining value, categories, search, trial-end alerts, CSV import/export, local notifications 7, 3 and 1 days before each renewal. No network, no account."
+<bar protocol-version="0" version="1.5.2" id="subscriptions" title="Subscriptions · 订阅提醒"
+     category="productivity" description="订阅提醒看板：会员、VPS、域名等续费记在本机，菜单栏显示最近到期，剩余价值、分类筛选、搜索排序、试用期提醒、关联账号、CSV 导入导出，提前 7、3、1 天和到期当天本地通知，不联网、数据不出本机。Subscription and renewal reminders on your machine: remaining value, categories, search, trial-end alerts, linked account, CSV import/export, local notifications 7, 3 and 1 days before each renewal. No network, no account."
      license="MIT" refresh="1h" keep-alive="true" material="solid"
      icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyIDJhMTAgMTAgMCAxIDAgMTAgMTBBMTAgMTAgMCAwIDAgMTIgMlpNMTIgN3Y1bDMgMyIgc3Ryb2tlPSIjMEU3QzZCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=">
   <docs><![CDATA[Subscriptions · 订阅提醒 — 续费倒计时、剩余价值与支出统计，只存本机。Renewal countdowns, remaining value and spending totals, stored only on this machine.
 
-中文：菜单栏显示最近到期的一项，例如「⏰ 3天 · 视频会员」，试用期会显示「⏰ 试用 3天 · …」。面板按已过期/未来 7 天/后续到期分组，每项显示剩余价值与已用价值（续费价 × 剩余天数 ÷ 周期天数），顶部统计各币种月均与全年支出。点 + 添加订阅 填名字、到期日、金额、货币、周期、分类、类型（续费/试用期）和续费方式（手动/自动）；到期日可直接手动输入（如 2028-01-06），也可用年份/月份下拉和 +1年/+5年 快捷跳转，或点日历选；周期可选每周、每月、每季、每年、自定义天数、一次性；货币含人民币、美元、欧元、港币、日元等。面板上方可按名称搜索、按分类筛选、按到期或价格排序。行内 ··· 菜单可编辑、续费（按周期推进到期日，试用期续费即转正）、删除。导出 CSV 保存全部字段；导入 CSV 可读回导出的文件（也兼容旧版 6 列格式），格式不对的行会跳过并报数，换机器迁移不用重填。
+中文：菜单栏显示最近到期的一项，例如「⏰ 3天 · 视频会员」，试用期会显示「⏰ 试用 3天 · …」。面板按已过期/未来 7 天/后续到期分组，每项显示剩余价值与已用价值（续费价 × 剩余天数 ÷ 周期天数），顶部统计各币种月均与全年支出。点 + 添加订阅 填名字、关联账号（选填，记这个会员绑的邮箱/手机号，同名订阅靠它区分）、到期日、金额、货币、周期、分类、类型（续费/试用期）和续费方式（手动/自动）；到期日可直接手动输入（如 2028-01-06，也认 2028/1/6），或点旁边日历选，选完自动同步；周期可选每周、每月、每季、每年、自定义天数、一次性；货币含人民币、美元、欧元、港币、日元等。面板上方可按名称或关联账号搜索、按分类筛选、按到期或价格排序，列表和到期通知里都会显示关联账号。行内 ··· 菜单可编辑、续费（按周期推进到期日，试用期续费即转正）、删除。导出 CSV 保存全部字段；导入 CSV 可读回导出的文件（也兼容旧版 6 列格式），格式不对的行会跳过并报数，换机器迁移不用重填。
 
-English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员", and trial endings as "⏰ 试用 3天 · …". The panel groups items by overdue / next 7 days / later, shows each item's remaining and used value (price x days left / cycle days), and totals monthly and yearly spend per currency. Add items with name, date, amount, currency, cycle, category, type (renewal or trial) and renewal mode (manual or auto-renew). The date can be typed directly (e.g. 2028-01-06), picked from the calendar, or set with the year/month dropdowns and +1/+5 year jumps. Cycles: weekly, monthly, quarterly, yearly, custom days, one-off. Currencies include CNY, USD, EUR, HKD, JPY and more. Search by name, filter by category, sort by due date or price. The ··· menu edits, renews (advances one cycle; renewing a trial converts it to paid) or deletes. Export CSV saves every field; Import CSV reads that file back (older 6-column exports too), skipping and counting malformed rows.
+English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员", and trial endings as "⏰ 试用 3天 · …". The panel groups items by overdue / next 7 days / later, shows each item's remaining and used value (price x days left / cycle days), and totals monthly and yearly spend per currency. Add items with name, linked account (optional — the email or phone the membership is bound to, so same-name items stay distinguishable), date, amount, currency, cycle, category, type (renewal or trial) and renewal mode (manual or auto-renew). The date can be typed directly (e.g. 2028-01-06 or 2028/1/6) or picked from the calendar beside it. Cycles: weekly, monthly, quarterly, yearly, custom days, one-off. Currencies include CNY, USD, EUR, HKD, JPY and more. Search by name or linked account, filter by category, sort by due date or price; the account shows in the list and in reminder notifications. The ··· menu edits, renews (advances one cycle; renewing a trial converts it to paid) or deletes. Export CSV saves every field; Import CSV reads that file back (older 6-column exports too), skipping and counting malformed rows.
 
-提醒：提前 7、3、1 天和到期当天发本地通知。试用期通知会单独写明「不想续费记得取消」；自动续费写明自动扣款，手动续费写明需手动续费。示例数据不触发提醒。Reminders are local notifications 7, 3 and 1 days before, plus the due day. Trial reminders say to cancel if you do not want to pay; auto-renew items say they charge automatically. Samples never notify.
+提醒：提前 7、3、1 天和到期当天发本地通知，填了关联账号的通知里会带上账号。试用期通知会单独写明「不想续费记得取消」；自动续费写明自动扣款，手动续费写明需手动续费。示例数据不触发提醒。Reminders are local notifications 7, 3 and 1 days before, plus the due day. Trial reminders say to cancel if you do not want to pay; auto-renew items say they charge automatically. Samples never notify.
 
 隐私 Privacy：不联网、无账号、无密钥，数据只存本机 localStorage，永远不写进 .bar 文件、不上传、不同步。导入导出都是你选文件的本地操作。自带示例数据，一键清空。No network, no account, no key: data lives only in local storage on this machine, never in the .bar file, never uploaded or synced. Import/export are local file dialogs you pick. Sample data ships with the board and clears in one tap.
 
@@ -17,9 +17,11 @@ English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员"
 日期为 YYYY-MM-DD，按本地日历天计算剩余天数。Dates are plain YYYY-MM-DD; days left counts local calendar days.]]></docs>
   <script apis="match-media localStorage notification dialog"><![CDATA[
 // Subscriptions · 订阅提醒 for Metrix.Bar. MIT License.
-// v1.5.1: date can be typed manually (2028-01-06) with year/month dropdowns
-// and +1/+5 year jumps, so far-off renewals no longer need month-by-month
-// calendar paging. v1.5.0: weekly/quarterly/custom cycles, more currencies, categories with
+// v1.5.2: date entry simplified to type-it + calendar button (the year/month
+// dropdowns and jump buttons duplicated the typed field); new optional
+// linked-account field (email/phone the membership is bound to) shown in
+// the list, searchable, in CSV and in notifications.
+// v1.5.1: date can be typed manually (2028-01-06). v1.5.0: weekly/quarterly/custom cycles, more currencies, categories with
 // filter, remaining value, CSV import, search & sort, trial-end reminders,
 // auto-renew flag. No network at all: data lives in localStorage,
 // reminders are local desktop notifications. The .bar ships with SAMPLE
@@ -107,8 +109,8 @@ function fmtMoney(amount, currency) {
 }
 function sampleItems() {
   return [
-    {id: uid(), name: "视频会员", date: "2026-12-20", amount: 30, currency: "CNY", cycle: "monthly", category: "会员", autoRenew: true, trial: false, sample: true},
-    {id: uid(), name: "云服务器", date: "2027-03-15", amount: 12, currency: "USD", cycle: "yearly", category: "VPS", autoRenew: false, trial: false, sample: true},
+    {id: uid(), name: "视频会员", account: "name@example.com", date: "2026-12-20", amount: 30, currency: "CNY", cycle: "monthly", category: "会员", autoRenew: true, trial: false, sample: true},
+    {id: uid(), name: "云服务器", account: "13800000000", date: "2027-03-15", amount: 12, currency: "USD", cycle: "yearly", category: "VPS", autoRenew: false, trial: false, sample: true},
     {id: uid(), name: "域名续费", date: "2027-05-01", amount: 68, currency: "CNY", cycle: "yearly", category: "域名", autoRenew: true, trial: false, sample: true},
     {id: uid(), name: "健身房", date: "2027-01-10", amount: 300, currency: "CNY", cycle: "monthly", category: "其他", autoRenew: false, trial: false, sample: true},
     {id: uid(), name: "记账软件试用", date: "2026-12-31", amount: 0, currency: "CNY", cycle: "once", category: "软件", autoRenew: false, trial: true, sample: true},
@@ -121,6 +123,7 @@ function normalize(it) {
   if (!CYCLES.includes(it.cycle)) it.cycle = "once";
   if (!it.currency) it.currency = "CNY";
   if (!CATEGORIES.includes(it.category)) it.category = "其他";
+  it.account = typeof it.account === "string" ? it.account.trim() : "";
   it.autoRenew = it.autoRenew === true;
   it.trial = it.trial === true;
   if (it.cycle === "custom") {
@@ -156,7 +159,8 @@ function visibleItems() {
   let items = [...loadStore().items];
   if (filterCategory !== "全部") items = items.filter(it => it.category === filterCategory);
   const q = searchText.trim().toLowerCase();
-  if (q) items = items.filter(it => String(it.name || "").toLowerCase().includes(q));
+  if (q) items = items.filter(it => String(it.name || "").toLowerCase().includes(q)
+    || String(it.account || "").toLowerCase().includes(q));
   const byDue = (a, b) => {
     const da = daysLeft(a.date), db = daysLeft(b.date);
     if (da === null && db === null) return 0;
@@ -238,17 +242,18 @@ function notifyDue() {
       const t = reached[reached.length - 1];
       if (!done.includes(t)) {
         let title, body;
+        const acct = it.account ? `，账号 ${it.account}` : "";
         if (it.trial) {
           title = "试用期提醒 · " + it.name;
           body = (d < 0 ? `试用期已结束 ${-d} 天` : d === 0 ? "试用期今天结束" : `试用期还有 ${d} 天结束`)
             + `（${it.date}），不想续费记得取消`
-            + (it.amount ? `，转正后 ${fmtMoney(it.amount, it.currency)} / ${cycleLabel(it)}` : "");
+            + (it.amount ? `，转正后 ${fmtMoney(it.amount, it.currency)} / ${cycleLabel(it)}` : "") + acct;
         } else {
           const when = d < 0 ? `已过期 ${-d} 天` : d === 0 ? "今天到期" : `还有 ${d} 天到期`;
           title = "订阅提醒 · " + it.name;
           body = `${when}（${it.date}）`
             + (it.amount ? `，${fmtMoney(it.amount, it.currency)} / ${cycleLabel(it)}` : "")
-            + (it.cycle !== "once" ? (it.autoRenew ? "，自动续费扣款" : "，需手动续费") : "");
+            + (it.cycle !== "once" ? (it.autoRenew ? "，自动续费扣款" : "，需手动续费") : "") + acct;
         }
         new Notification(title, {body, tag: it.id + ":" + t});
         loadStore().notified[it.id] = reached;
@@ -275,14 +280,14 @@ function csvCell(v) {
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 function buildCsv() {
-  const rows = [["名称", "到期日", "金额", "货币", "周期", "自定义天数", "分类", "类型", "自动续费", "备注"]];
+  const rows = [["名称", "到期日", "金额", "货币", "周期", "自定义天数", "分类", "类型", "自动续费", "关联账号", "备注"]];
   for (const it of sortedItems()) {
     rows.push([it.name, it.date,
       it.amount === null || it.amount === undefined ? "" : it.amount,
       it.currency, CYCLE_LABEL[it.cycle] || it.cycle,
       it.cycle === "custom" ? (it.customDays || "") : "",
       it.category || "其他", it.trial ? "试用期" : "续费",
-      it.autoRenew ? "是" : "否", it.sample ? "示例" : ""]);
+      it.autoRenew ? "是" : "否", it.account || "", it.sample ? "示例" : ""]);
   }
   return "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
@@ -328,7 +333,8 @@ const CSV_HEADER = {名称: "name", name: "name", 到期日: "date", 日期: "da
   货币: "currency", 币种: "currency", currency: "currency",
   周期: "cycle", cycle: "cycle", 自定义天数: "customDays", customdays: "customDays",
   分类: "category", category: "category", 类型: "type", type: "type",
-  自动续费: "autoRenew", autorenew: "autoRenew", 备注: "note", note: "note"};
+  自动续费: "autoRenew", autorenew: "autoRenew", 关联账号: "account", 账号: "account", account: "account",
+  备注: "note", note: "note"};
 const CSV_CYCLE = {每周: "weekly", weekly: "weekly", 每月: "monthly", monthly: "monthly",
   每季: "quarterly", quarterly: "quarterly", 每年: "yearly", yearly: "yearly",
   自定义: "custom", custom: "custom", 一次性: "once", once: "once", "one-off": "once"};
@@ -339,11 +345,14 @@ function importCsvText(text) {
   let cols = null, start = 0;
   const head = rows[0].map(v => CSV_HEADER[String(v).trim().toLowerCase()] || CSV_HEADER[String(v).trim()] || null);
   if (head.includes("name") && head.includes("date")) { cols = head; start = 1; }
-  else cols = ["name", "date", "amount", "currency", "cycle", "customDays", "category", "type", "autoRenew", "note"];
+  else cols = null; // headerless: pick by row width below (old 10-col / new 11-col)
   let added = 0, skipped = 0;
   for (let r = start; r < rows.length; r++) {
     const rec = {};
-    cols.forEach((key, i) => { if (key) rec[key] = (rows[r][i] || "").trim(); });
+    const rowCols = cols || (rows[r].length > 10
+      ? ["name", "date", "amount", "currency", "cycle", "customDays", "category", "type", "autoRenew", "account", "note"]
+      : ["name", "date", "amount", "currency", "cycle", "customDays", "category", "type", "autoRenew", "note"]);
+    rowCols.forEach((key, i) => { if (key) rec[key] = (rows[r][i] || "").trim(); });
     const name = (rec.name || "").trim();
     const d = parseDate(rec.date || "");
     if (!name || !d) { skipped++; continue; }
@@ -357,6 +366,7 @@ function importCsvText(text) {
       currency, cycle,
       customDays: rec.customDays ? Number(rec.customDays) : undefined,
       category: CATEGORIES.includes(rec.category) ? rec.category : "其他",
+      account: (rec.account || "").trim(),
       trial: /试用|trial/i.test(rec.type || ""),
       autoRenew: truthy(rec.autoRenew),
       sample: false,
@@ -406,7 +416,7 @@ function chip(text, active, onClick) {
 // editing state, so onChange only records the value, no re-render needed)
 let showForm = false;
 let editing = null;
-let form = {name: "", date: fmtDate(new Date()), amount: "", currency: "CNY", cycle: "monthly",
+let form = {name: "", account: "", date: fmtDate(new Date()), amount: "", currency: "CNY", cycle: "monthly",
   customDays: "30", category: "会员", trial: false, autoRenew: false};
 let formError = "";
 let confirmDeleteId = null;
@@ -414,7 +424,7 @@ let confirmClearSamples = false;
 
 function editItem(it) {
   editing = it;
-  form = {...it, amount: it.amount ?? "", customDays: String(it.customDays ?? 30)};
+  form = {...it, account: it.account || "", amount: it.amount ?? "", customDays: String(it.customDays ?? 30)};
   confirmClearSamples = false;
   formError = "";
   confirmDeleteId = null;
@@ -423,7 +433,7 @@ function editItem(it) {
 }
 function resetForm() {
   editing = null;
-  form = {name: "", date: fmtDate(new Date()), amount: "", currency: form.currency,
+  form = {name: "", account: "", date: fmtDate(new Date()), amount: "", currency: form.currency,
     cycle: form.cycle, customDays: form.customDays, category: form.category,
     trial: false, autoRenew: form.autoRenew};
   formError = "";
@@ -440,7 +450,7 @@ function saveItem() {
     customDays = Math.round(Number(form.customDays));
     if (!Number.isFinite(customDays) || customDays <= 0) { formError = "自定义天数填正整数"; $metrix.invalidate(); return; }
   }
-  const fields = {name, date: fmtDate(d),
+  const fields = {name, account: String(form.account || "").trim(), date: fmtDate(d),
     amount: amt === null ? null : Math.round(amt * 100) / 100,
     currency: form.currency, cycle: form.cycle,
     category: CATEGORIES.includes(form.category) ? form.category : "其他",
@@ -518,7 +528,8 @@ function infoRow({it, d}, tint) {
   const amount = fmtMoney(it.amount, it.currency);
   const rv = remainingValue(it);
   const detail = it.date + " · " + cycleLabel(it) + " · " + (it.category || "其他")
-    + (it.cycle !== "once" ? (it.autoRenew ? " · 自动续费" : " · 手动续费") : "");
+    + (it.cycle !== "once" ? (it.autoRenew ? " · 自动续费" : " · 手动续费") : "")
+    + (it.account ? " · " + it.account : "");
   const valueLine = rv
     ? `剩余价值 ${fmtMoney(Math.round(rv.remain * 100) / 100, it.currency)} · 已用 ${fmtMoney(Math.round(rv.used * 100) / 100, it.currency)}`
     : null;
@@ -562,7 +573,7 @@ function toolbar() {
   return h("Column", {gap: 6},
     h("Row", {gap: 6, alignItems: "center"},
       h("Column", {grow: 1, basis: 0, minWidth: 0},
-        h("TextInput", {fillWidth: true, value: searchText, placeholder: "搜索名称",
+        h("TextInput", {fillWidth: true, value: searchText, placeholder: "搜索名称/账号",
           onChange: v => { searchText = v; }})),
       action("搜索", () => $metrix.invalidate()),
       searchText ? action("清除", () => { searchText = ""; $metrix.invalidate(); }) : null,
@@ -579,21 +590,10 @@ function addForm() {
   const labeled = (label, control, width) => h("Column",
     width ? {width, gap: 4, shrink: 0} : {grow: 1, basis: 0, minWidth: 0, gap: 4},
     h("Text", {fontSize: 10, textColor: "textMuted"}, label), control);
-  // Date entry: type it directly, pick from the calendar, or jump by
-  // year/month — the native calendar only pages one month at a time,
-  // which is painful for renewals years away.
+  // Date entry: type it directly (2028-01-06) or pick from the calendar
+  // beside it; picking syncs back into the typed field. (v1.5.1 also had
+  // year/month dropdowns and jump buttons — removed as duplicates.)
   const curDate = parseDate(form.date) || new Date();
-  const curYear = curDate.getFullYear(), curMonth = curDate.getMonth() + 1;
-  const yearItems = [];
-  for (let y = curYear - 5; y <= curYear + 15; y++) yearItems.push({label: y + "年", value: String(y)});
-  const monthItems = [];
-  for (let m = 1; m <= 12; m++) monthItems.push({label: m + "月", value: String(m)});
-  const setYearMonth = (y, m) => {
-    const last = new Date(y, m, 0).getDate();
-    form.date = fmtDate(new Date(y, m - 1, Math.min(curDate.getDate(), last)));
-    formError = "";
-    $metrix.invalidate();
-  };
   return h("Column", {key: editing?.id || "add", gap: 8},
     editing ? h("Row", {alignItems: "center", gap: 8},
       h("Text", {fontSize: 12.5, fontWeight: 600}, "编辑订阅"),
@@ -603,18 +603,13 @@ function addForm() {
       labeled("名字", h("TextInput", {fillWidth: true, value: form.name, placeholder: "例如：视频会员",
         onChange: v => { form.name = v; }}))),
     h("Row", {gap: 8},
+      labeled("关联账号（选填）", h("TextInput", {fillWidth: true, value: form.account || "",
+        placeholder: "这个会员绑的邮箱 / 手机号", onChange: v => { form.account = v; }}))),
+    h("Row", {gap: 8},
       labeled("到期日（可手动输入）", h("TextInput", {fillWidth: true, value: form.date,
         placeholder: "2028-01-06", onChange: v => { form.date = v; }})),
       labeled("日历选择", h("DateInput", {value: parseDate(form.date) ? form.date : fmtDate(curDate),
         onChange: v => { form.date = v; $metrix.invalidate(); }}), 132)),
-    h("Row", {gap: 8, alignItems: "end"},
-      labeled("年份", h("Select", {items: yearItems, value: String(curYear),
-        onChange: v => setYearMonth(+v, curMonth)}), 92),
-      labeled("月份", h("Select", {items: monthItems, value: String(curMonth),
-        onChange: v => setYearMonth(curYear, +v)}), 76),
-      action("-1年", () => setYearMonth(curYear - 1, curMonth)),
-      action("+1年", () => setYearMonth(curYear + 1, curMonth)),
-      action("+5年", () => setYearMonth(curYear + 5, curMonth))),
     h("Row", {gap: 8},
       labeled("金额（可空）", h("TextInput", {fillWidth: true, value: String(form.amount ?? ""), placeholder: "例如 30",
         onChange: v => { form.amount = v; }})),
