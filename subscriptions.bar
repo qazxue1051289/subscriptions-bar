@@ -1,60 +1,39 @@
-<bar protocol-version="0" version="1.4.1" id="subscriptions" title="Subscriptions · 订阅提醒"
-     category="productivity" description="订阅提醒看板：把会员、云服务器等续费记在本机，菜单栏显示最近到期，提前 7、3、1 天和到期当天本地通知，不联网、数据不出本机。Subscription and renewal reminders that live entirely on your machine, with local notifications 7, 3 and 1 days before each renewal. No network, no account."
+<bar protocol-version="0" version="1.5.0" id="subscriptions" title="Subscriptions · 订阅提醒"
+     category="productivity" description="订阅提醒看板：会员、VPS、域名等续费记在本机，菜单栏显示最近到期，剩余价值、分类筛选、搜索排序、试用期提醒、CSV 导入导出，提前 7、3、1 天和到期当天本地通知，不联网、数据不出本机。Subscription and renewal reminders on your machine: remaining value, categories, search, trial-end alerts, CSV import/export, local notifications 7, 3 and 1 days before each renewal. No network, no account."
      license="MIT" refresh="1h" keep-alive="true" material="solid"
      icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyIDJhMTAgMTAgMCAxIDAgMTAgMTBBMTAgMTAgMCAwIDAgMTIgMlpNMTIgN3Y1bDMgMyIgc3Ryb2tlPSIjMEU3QzZCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=">
-  <docs><![CDATA[Subscriptions · 订阅提醒 — renewal countdowns and spending totals, stored only on this machine.
+  <docs><![CDATA[Subscriptions · 订阅提醒 — 续费倒计时、剩余价值与支出统计，只存本机。Renewal countdowns, remaining value and spending totals, stored only on this machine.
 
-Menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员" (or a warning when
-something is due today or overdue). The panel lists every subscription sorted
-by days left, with monthly and yearly totals per currency. Tap + 添加订阅 to
-open the form (name, renewal date, price, currency, monthly / yearly /
-one-off); the form stays open after adding so several items can be entered
-in a row, and 收起 folds it away again. Open the ··· menu on a monthly or yearly item
-and choose 续费 to advance one cycle. To remove an item, choose 删除
-and then 确认删除.
+中文：菜单栏显示最近到期的一项，例如「⏰ 3天 · 视频会员」，试用期会显示「⏰ 试用 3天 · …」。面板按已过期/未来 7 天/后续到期分组，每项显示剩余价值与已用价值（续费价 × 剩余天数 ÷ 周期天数），顶部统计各币种月均与全年支出。点 + 添加订阅 填名字、到期日、金额、货币、周期、分类、类型（续费/试用期）和续费方式（手动/自动）；周期可选每周、每月、每季、每年、自定义天数、一次性；货币含人民币、美元、欧元、港币、日元等。面板上方可按名称搜索、按分类筛选、按到期或价格排序。行内 ··· 菜单可编辑、续费（按周期推进到期日，试用期续费即转正）、删除。导出 CSV 保存全部字段；导入 CSV 可读回导出的文件（也兼容旧版 6 列格式），格式不对的行会跳过并报数，换机器迁移不用重填。
 
-Export CSV saves the current list (name, date, amount, currency, cycle,
-plus a 备注 column marking sample rows) as UTF-8 with BOM, so Excel on
-Windows opens the Chinese text correctly. The save dialog asks where to
-put it; nothing is uploaded or synced — it is a one-off export of what is
-already on this machine.
+English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员", and trial endings as "⏰ 试用 3天 · …". The panel groups items by overdue / next 7 days / later, shows each item's remaining and used value (price x days left / cycle days), and totals monthly and yearly spend per currency. Add items with name, date, amount, currency, cycle, category, type (renewal or trial) and renewal mode (manual or auto-renew). Cycles: weekly, monthly, quarterly, yearly, custom days, one-off. Currencies include CNY, USD, EUR, HKD, JPY and more. Search by name, filter by category, sort by due date or price. The ··· menu edits, renews (advances one cycle; renewing a trial converts it to paid) or deletes. Export CSV saves every field; Import CSV reads that file back (older 6-column exports too), skipping and counting malformed rows.
 
-Privacy model (this is the point):
-- The data lives in the dashboard instance's own local storage. It is never
-  written into the .bar file, never uploaded, never synced anywhere.
-- The .bar ships with SAMPLE data only (generic names like 视频会员 and
-  云服务器, clearly marked 示例）. One tap on 清空示例数据 removes all of
-  it; what you add afterwards exists only on your machine.
-- If this board is published to a registry, the registry copy contains the
-  samples and nothing else. Your own list never leaves your device.
-- Reminders are local desktop notifications (7, 3 and 1 days before, plus
-  the due day itself). No bot, no cloud service, no network at all — the
-  board declares no network permissions, so it cannot fail the way a
-  network-dependent board can.
+提醒：提前 7、3、1 天和到期当天发本地通知。试用期通知会单独写明「不想续费记得取消」；自动续费写明自动扣款，手动续费写明需手动续费。示例数据不触发提醒。Reminders are local notifications 7, 3 and 1 days before, plus the due day. Trial reminders say to cancel if you do not want to pay; auto-renew items say they charge automatically. Samples never notify.
 
-Money: each item has an amount, a currency (CNY / USD) and a cycle
-（每月 / 每年 / 一次性）. Monthly total = monthly items + yearly items / 12;
-yearly total = yearly items + monthly items x 12. One-off items are listed
-with their amount but do not count into the recurring totals. Amount 0
-means free / no charge.
+隐私 Privacy：不联网、无账号、无密钥，数据只存本机 localStorage，永远不写进 .bar 文件、不上传、不同步。导入导出都是你选文件的本地操作。自带示例数据，一键清空。No network, no account, no key: data lives only in local storage on this machine, never in the .bar file, never uploaded or synced. Import/export are local file dialogs you pick. Sample data ships with the board and clears in one tap.
 
-Dates are plain YYYY-MM-DD. Days left is counted from the local calendar
-day, so a date is "today" all day and "overdue" from the next morning.]]></docs>
+金额 Money：月均支出按周期折算（每周 ×52/12、每季 ÷3、每年 ÷12、自定义按天数折算），一次性不计入。金额 0 表示免费。Monthly totals convert every cycle (weekly x52/12, quarterly /3, yearly /12, custom by days); one-off items do not count. Amount 0 means free.
+
+日期为 YYYY-MM-DD，按本地日历天计算剩余天数。Dates are plain YYYY-MM-DD; days left counts local calendar days.]]></docs>
   <script apis="match-media localStorage notification dialog"><![CDATA[
 // Subscriptions · 订阅提醒 for Metrix.Bar. MIT License.
-// v1.2.0: compact text actions instead of large native buttons (the
-// platform's Button has no size prop), tighter rows, fold-away form.
-// No network at all: data lives in localStorage, reminders are local
-// desktop notifications. The .bar ships with SAMPLE data only; the user's
-// own list is entered in the panel and never leaves the machine.
+// v1.5.0: weekly/quarterly/custom cycles, more currencies, categories with
+// filter, remaining value, CSV import, search & sort, trial-end reminders,
+// auto-renew flag. No network at all: data lives in localStorage,
+// reminders are local desktop notifications. The .bar ships with SAMPLE
+// data only; the user's own list is entered in the panel and never
+// leaves the machine. Old (v1.4.x and earlier) stored items keep working:
+// missing fields get defaults on load.
 function h(type, props, ...children) {
   return {type, props: props || {}, children: children.flat().filter(c => c !== undefined && c !== null && c !== false)};
 }
 const STORE_KEY = "subscriptions:v1";
 const REMIND_DAYS = [7, 3, 1, 0];
-const CURRENCIES = ["CNY", "USD"];
-const CYCLES = ["monthly", "yearly", "once"];
-const CYCLE_LABEL = {monthly: "每月", yearly: "每年", once: "一次性"};
+const CURRENCIES = ["CNY", "USD", "EUR", "HKD", "JPY", "GBP", "TWD", "KRW", "AUD", "CAD", "SGD"];
+const CUR_SYMBOL = {CNY: "¥", USD: "$", EUR: "€", HKD: "HK$", JPY: "JP¥", GBP: "£", TWD: "NT$", KRW: "₩", AUD: "A$", CAD: "C$", SGD: "S$"};
+const CYCLES = ["weekly", "monthly", "quarterly", "yearly", "custom", "once"];
+const CYCLE_LABEL = {weekly: "每周", monthly: "每月", quarterly: "每季", yearly: "每年", custom: "自定义", once: "一次性"};
+const CATEGORIES = ["会员", "VPS", "域名", "软件", "其他"];
 
 function uid() { return "s" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
 function pad2(n) { return String(n).padStart(2, "0"); }
@@ -80,22 +59,73 @@ function addMonths(dateStr, n) {
   const last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
   return fmtDate(new Date(t.getFullYear(), t.getMonth(), Math.min(d.getDate(), last)));
 }
+function addDays(dateStr, n) {
+  const d = parseDate(dateStr);
+  if (!d) return null;
+  d.setDate(d.getDate() + n);
+  return fmtDate(d);
+}
+// Length of one cycle in days, measured against the actual period that
+// ends on the item's date (so February counts 28, not 30).
+function cycleDays(it) {
+  switch (it.cycle) {
+    case "weekly": return 7;
+    case "custom": { const n = Math.round(Number(it.customDays)); return Number.isFinite(n) && n > 0 ? n : null; }
+    case "monthly": case "quarterly": case "yearly": {
+      const months = it.cycle === "monthly" ? 1 : it.cycle === "quarterly" ? 3 : 12;
+      const prev = addMonths(it.date, -months);
+      if (!prev) return null;
+      return Math.round((parseDate(it.date).getTime() - parseDate(prev).getTime()) / 86400000);
+    }
+    default: return null;
+  }
+}
+function cycleLabel(it) {
+  if (it.cycle === "custom") { const n = cycleDays(it); return n ? `每 ${n} 天` : "自定义"; }
+  return CYCLE_LABEL[it.cycle] || it.cycle || "";
+}
+// Remaining value = price x days left / cycle days (same formula as the
+// asicordx remaining-value calculator). Null when it does not apply.
+function remainingValue(it) {
+  const amt = Number(it.amount);
+  const total = cycleDays(it);
+  const left = daysLeft(it.date);
+  if (!Number.isFinite(amt) || amt <= 0 || !total || left === null) return null;
+  const clamped = Math.max(0, Math.min(left, total));
+  const remain = amt * clamped / total;
+  return {remain, used: amt - remain, total, left: clamped};
+}
 function fmtMoney(amount, currency) {
   if (amount === null || amount === undefined || amount === "") return "";
   const n = Number(amount);
   if (!Number.isFinite(n)) return "";
   if (n === 0) return "免费";
   const v = (Math.round(n * 100) / 100).toString();
-  return currency === "USD" ? "$" + v : "¥" + v;
+  return (CUR_SYMBOL[currency] || (currency ? currency + " " : "")) + v;
 }
 function sampleItems() {
   return [
-    {id: uid(), name: "视频会员", date: "2026-12-20", amount: 30, currency: "CNY", cycle: "monthly", sample: true},
-    {id: uid(), name: "云服务器", date: "2027-03-15", amount: 12, currency: "USD", cycle: "yearly", sample: true},
-    {id: uid(), name: "域名续费", date: "2027-05-01", amount: 68, currency: "CNY", cycle: "yearly", sample: true},
-    {id: uid(), name: "健身房", date: "2027-01-10", amount: 300, currency: "CNY", cycle: "monthly", sample: true},
-    {id: uid(), name: "记账软件", date: "2026-12-31", amount: 0, currency: "CNY", cycle: "once", sample: true},
+    {id: uid(), name: "视频会员", date: "2026-12-20", amount: 30, currency: "CNY", cycle: "monthly", category: "会员", autoRenew: true, trial: false, sample: true},
+    {id: uid(), name: "云服务器", date: "2027-03-15", amount: 12, currency: "USD", cycle: "yearly", category: "VPS", autoRenew: false, trial: false, sample: true},
+    {id: uid(), name: "域名续费", date: "2027-05-01", amount: 68, currency: "CNY", cycle: "yearly", category: "域名", autoRenew: true, trial: false, sample: true},
+    {id: uid(), name: "健身房", date: "2027-01-10", amount: 300, currency: "CNY", cycle: "monthly", category: "其他", autoRenew: false, trial: false, sample: true},
+    {id: uid(), name: "记账软件试用", date: "2026-12-31", amount: 0, currency: "CNY", cycle: "once", category: "软件", autoRenew: false, trial: true, sample: true},
   ];
+}
+// Fill defaults for items stored by older versions; never drop fields.
+function normalize(it) {
+  if (!it || typeof it !== "object") return null;
+  if (!it.id) it.id = uid();
+  if (!CYCLES.includes(it.cycle)) it.cycle = "once";
+  if (!it.currency) it.currency = "CNY";
+  if (!CATEGORIES.includes(it.category)) it.category = "其他";
+  it.autoRenew = it.autoRenew === true;
+  it.trial = it.trial === true;
+  if (it.cycle === "custom") {
+    const n = Math.round(Number(it.customDays));
+    it.customDays = Number.isFinite(n) && n > 0 ? n : 30;
+  }
+  return it;
 }
 
 // store: {items: [...], notified: {<id>: [7,3,1,0]}}
@@ -105,7 +135,7 @@ function loadStore() {
   try {
     const data = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
     if (data && Array.isArray(data.items)) {
-      store = {items: data.items, notified: data.notified || {}};
+      store = {items: data.items.map(normalize).filter(Boolean), notified: data.notified || {}};
       return store;
     }
   } catch {}
@@ -116,6 +146,28 @@ function loadStore() {
 function saveStore() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch {}
 }
+// ---- search / filter / sort state
+let searchText = "";
+let filterCategory = "全部";
+let sortBy = "due"; // due | amountDesc | amountAsc | name
+function visibleItems() {
+  let items = [...loadStore().items];
+  if (filterCategory !== "全部") items = items.filter(it => it.category === filterCategory);
+  const q = searchText.trim().toLowerCase();
+  if (q) items = items.filter(it => String(it.name || "").toLowerCase().includes(q));
+  const byDue = (a, b) => {
+    const da = daysLeft(a.date), db = daysLeft(b.date);
+    if (da === null && db === null) return 0;
+    if (da === null) return 1;
+    if (db === null) return -1;
+    return da - db;
+  };
+  if (sortBy === "amountDesc") items.sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0) || byDue(a, b));
+  else if (sortBy === "amountAsc") items.sort((a, b) => (Number(a.amount) || 0) - (Number(b.amount) || 0) || byDue(a, b));
+  else if (sortBy === "name") items.sort((a, b) => String(a.name).localeCompare(String(b.name), "zh"));
+  else items.sort(byDue);
+  return items;
+}
 function sortedItems() {
   return [...loadStore().items].sort((a, b) => {
     const da = daysLeft(a.date), db = daysLeft(b.date);
@@ -125,14 +177,26 @@ function sortedItems() {
     return da - db;
   });
 }
+// Monthly-equivalent factor per cycle; one-off items never count.
+function monthlyFactor(it) {
+  switch (it.cycle) {
+    case "weekly": return 52 / 12;
+    case "monthly": return 1;
+    case "quarterly": return 1 / 3;
+    case "yearly": return 1 / 12;
+    case "custom": { const n = cycleDays(it); return n ? (365.25 / 12) / n : 0; }
+    default: return 0;
+  }
+}
 function totals() {
   const out = {};
-  for (const c of CURRENCIES) out[c] = {monthly: 0, yearly: 0};
   for (const it of loadStore().items) {
     const amt = Number(it.amount);
-    if (!Number.isFinite(amt) || amt <= 0) continue;
-    if (it.cycle === "monthly") { out[it.currency].monthly += amt; out[it.currency].yearly += amt * 12; }
-    else if (it.cycle === "yearly") { out[it.currency].monthly += amt / 12; out[it.currency].yearly += amt; }
+    const f = monthlyFactor(it);
+    if (!Number.isFinite(amt) || amt <= 0 || !f) continue;
+    if (!out[it.currency]) out[it.currency] = {monthly: 0, yearly: 0};
+    out[it.currency].monthly += amt * f;
+    out[it.currency].yearly += amt * f * 12;
   }
   return out;
 }
@@ -142,12 +206,12 @@ function fmtTotal(n) {
 }
 function spending() {
   const t = totals();
-  const currencies = CURRENCIES.filter(c => t[c].monthly > 0 || t[c].yearly > 0);
+  const currencies = Object.keys(t).filter(c => t[c].monthly > 0 || t[c].yearly > 0);
   if (!currencies.length) return h("Text", {fontSize: 12, textColor: "textMuted"}, "没有周期性支出");
   const metric = (label, period) => h("Column", {grow: 1, basis: 0, minWidth: 0, gap: 3},
     h("Text", {fontSize: 11, fontWeight: 500, textColor: "textMuted"}, label),
     currencies.map(c => {
-      const value = (c === "USD" ? "$" : "¥") + fmtTotal(t[c][period]);
+      const value = (CUR_SYMBOL[c] || c + " ") + fmtTotal(t[c][period]);
       return h("Text", {fontSize: 20, fontWeight: 600, tw: "tabular-nums truncate", tooltip: c + " " + value}, value);
     }));
   return h("Row", {fillWidth: true, paddingX: 12, paddingY: 10, radius: 9, gap: 12,
@@ -158,7 +222,8 @@ function spending() {
 }
 
 // Local notifications: samples never notify (they are demo data); real
-// items notify once per threshold (7/3/1/0 days). Runs on the schedule.
+// items notify once per threshold (7/3/1/0 days). Trial items get a
+// distinct "cancel before it charges" wording. Runs on the schedule.
 function notifyDue() {
   try {
     for (const it of loadStore().items) {
@@ -170,8 +235,20 @@ function notifyDue() {
       const reached = REMIND_DAYS.filter(t => d <= t);
       const t = reached[reached.length - 1];
       if (!done.includes(t)) {
-        const when = d < 0 ? `已过期 ${-d} 天` : d === 0 ? "今天到期" : `还有 ${d} 天到期`;
-        new Notification("订阅提醒 · " + it.name, {body: `${when}（${it.date}）` + (it.amount ? `，${fmtMoney(it.amount, it.currency)} / ${CYCLE_LABEL[it.cycle] || ""}` : ""), tag: it.id + ":" + t});
+        let title, body;
+        if (it.trial) {
+          title = "试用期提醒 · " + it.name;
+          body = (d < 0 ? `试用期已结束 ${-d} 天` : d === 0 ? "试用期今天结束" : `试用期还有 ${d} 天结束`)
+            + `（${it.date}），不想续费记得取消`
+            + (it.amount ? `，转正后 ${fmtMoney(it.amount, it.currency)} / ${cycleLabel(it)}` : "");
+        } else {
+          const when = d < 0 ? `已过期 ${-d} 天` : d === 0 ? "今天到期" : `还有 ${d} 天到期`;
+          title = "订阅提醒 · " + it.name;
+          body = `${when}（${it.date}）`
+            + (it.amount ? `，${fmtMoney(it.amount, it.currency)} / ${cycleLabel(it)}` : "")
+            + (it.cycle !== "once" ? (it.autoRenew ? "，自动续费扣款" : "，需手动续费") : "");
+        }
+        new Notification(title, {body, tag: it.id + ":" + t});
         loadStore().notified[it.id] = reached;
       }
     }
@@ -190,17 +267,20 @@ async function scheduled(env) {
   $metrix.invalidate();
 }
 
-// ---- CSV export (one-off, via save dialog; nothing is synced)
+// ---- CSV export / import (one-off, via dialogs; nothing is synced)
 function csvCell(v) {
   const s = String(v === null || v === undefined ? "" : v);
   return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 }
 function buildCsv() {
-  const rows = [["名称", "到期日", "金额", "货币", "周期", "备注"]];
+  const rows = [["名称", "到期日", "金额", "货币", "周期", "自定义天数", "分类", "类型", "自动续费", "备注"]];
   for (const it of sortedItems()) {
     rows.push([it.name, it.date,
       it.amount === null || it.amount === undefined ? "" : it.amount,
-      it.currency, CYCLE_LABEL[it.cycle] || it.cycle, it.sample ? "示例" : ""]);
+      it.currency, CYCLE_LABEL[it.cycle] || it.cycle,
+      it.cycle === "custom" ? (it.customDays || "") : "",
+      it.category || "其他", it.trial ? "试用期" : "续费",
+      it.autoRenew ? "是" : "否", it.sample ? "示例" : ""]);
   }
   return "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n") + "\r\n";
 }
@@ -214,6 +294,92 @@ async function exportCsv() {
     try { $metrix.toast("导出失败：" + (e && e.message ? e.message : String(e))); } catch {}
   }
 }
+// Tolerant CSV parser: BOM, quoted cells, CRLF/LF, Chinese or English
+// headers and cycle labels (reads back this board's own export, and the
+// older 6-column export too). Bad rows are skipped and counted.
+function parseCsvRows(text) {
+  const rows = [];
+  let row = [], cell = "", inQuotes = false;
+  const s = String(text || "").replace(/^\uFEFF/, "");
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (inQuotes) {
+      if (c === '"') {
+        if (s[i + 1] === '"') { cell += '"'; i++; }
+        else inQuotes = false;
+      } else cell += c;
+    } else if (c === '"') inQuotes = true;
+    else if (c === ",") { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && s[i + 1] === "\n") i++;
+      row.push(cell); cell = "";
+      if (row.some(v => v.trim() !== "")) rows.push(row);
+      row = [];
+    } else cell += c;
+  }
+  row.push(cell);
+  if (row.some(v => v.trim() !== "")) rows.push(row);
+  return rows;
+}
+const CSV_HEADER = {名称: "name", name: "name", 到期日: "date", 日期: "date", date: "date",
+  金额: "amount", 价格: "amount", amount: "amount", price: "amount",
+  货币: "currency", 币种: "currency", currency: "currency",
+  周期: "cycle", cycle: "cycle", 自定义天数: "customDays", customdays: "customDays",
+  分类: "category", category: "category", 类型: "type", type: "type",
+  自动续费: "autoRenew", autorenew: "autoRenew", 备注: "note", note: "note"};
+const CSV_CYCLE = {每周: "weekly", weekly: "weekly", 每月: "monthly", monthly: "monthly",
+  每季: "quarterly", quarterly: "quarterly", 每年: "yearly", yearly: "yearly",
+  自定义: "custom", custom: "custom", 一次性: "once", once: "once", "one-off": "once"};
+function truthy(v) { return /^(是|true|yes|y|1|自动)$/i.test(String(v || "").trim()); }
+function importCsvText(text) {
+  const rows = parseCsvRows(text);
+  if (!rows.length) return {added: 0, skipped: 0};
+  let cols = null, start = 0;
+  const head = rows[0].map(v => CSV_HEADER[String(v).trim().toLowerCase()] || CSV_HEADER[String(v).trim()] || null);
+  if (head.includes("name") && head.includes("date")) { cols = head; start = 1; }
+  else cols = ["name", "date", "amount", "currency", "cycle", "customDays", "category", "type", "autoRenew", "note"];
+  let added = 0, skipped = 0;
+  for (let r = start; r < rows.length; r++) {
+    const rec = {};
+    cols.forEach((key, i) => { if (key) rec[key] = (rows[r][i] || "").trim(); });
+    const name = (rec.name || "").trim();
+    const d = parseDate(rec.date || "");
+    if (!name || !d) { skipped++; continue; }
+    const amt = rec.amount === "" || rec.amount === undefined ? null : Number(String(rec.amount).replace(/[^0-9.\-]/g, ""));
+    const cycle = CSV_CYCLE[String(rec.cycle || "").trim().toLowerCase()] || CSV_CYCLE[String(rec.cycle || "").trim()] || "once";
+    const currency = CURRENCIES.includes(String(rec.currency || "").toUpperCase())
+      ? String(rec.currency).toUpperCase() : "CNY";
+    const item = normalize({
+      id: uid(), name, date: fmtDate(d),
+      amount: amt === null || !Number.isFinite(amt) ? null : Math.round(amt * 100) / 100,
+      currency, cycle,
+      customDays: rec.customDays ? Number(rec.customDays) : undefined,
+      category: CATEGORIES.includes(rec.category) ? rec.category : "其他",
+      trial: /试用|trial/i.test(rec.type || ""),
+      autoRenew: truthy(rec.autoRenew),
+      sample: false,
+    });
+    loadStore().items.push(item);
+    added++;
+  }
+  if (added) saveStore();
+  return {added, skipped};
+}
+async function importCsv() {
+  try {
+    const picked = await $metrix.showOpenDialog({});
+    const path = Array.isArray(picked) ? picked[0] : picked;
+    if (!path) return;
+    let text = null;
+    try { const r = await $metrix.readTextFile(path); text = r && typeof r === "object" ? r.data : r; } catch {}
+    if (typeof text !== "string") text = await $metrix.readFile(path);
+    const {added, skipped} = importCsvText(text);
+    try { $metrix.toast(`已导入 ${added} 条` + (skipped ? `，跳过 ${skipped} 条格式不对的` : "")); } catch {}
+    $metrix.invalidate();
+  } catch (e) {
+    try { $metrix.toast("导入失败：" + (e && e.message ? e.message : String(e))); } catch {}
+  }
+}
 
 function primary(text, onClick) {
   return h("ButtonBase", {label: text, background: "#5B50ED", radius: 6, paddingX: 10, paddingY: 6,
@@ -225,19 +391,28 @@ function action(text, onClick, color = "textMuted") {
       hover: {background: "surfaceHover"}, pressed: {background: "surfacePressed"}},
     h("Text", {fontSize: 11, fontWeight: 500, singleLine: true, textColor: color}, text));
 }
+function chip(text, active, onClick) {
+  return h("ButtonBase", {label: text, paddingX: 8, paddingY: 3, radius: 9, shrink: 0, onClick,
+      background: active ? "#5B50ED" : "transparent",
+      borderWidth: 1, borderColor: active ? "#5B50ED" : "border",
+      hover: {background: active ? "#5346DC" : "surfaceHover"}},
+    h("Text", {fontSize: 11, fontWeight: 500, singleLine: true,
+      textColor: active ? "#FFFFFF" : "textMuted"}, text));
+}
 
 // ---- panel form state (module-level; the native controls keep their own
 // editing state, so onChange only records the value, no re-render needed)
 let showForm = false;
 let editing = null;
-let form = {name: "", date: fmtDate(new Date()), amount: "", currency: "CNY", cycle: "monthly"};
+let form = {name: "", date: fmtDate(new Date()), amount: "", currency: "CNY", cycle: "monthly",
+  customDays: "30", category: "会员", trial: false, autoRenew: false};
 let formError = "";
 let confirmDeleteId = null;
 let confirmClearSamples = false;
 
 function editItem(it) {
   editing = it;
-  form = {...it, amount: it.amount ?? ""};
+  form = {...it, amount: it.amount ?? "", customDays: String(it.customDays ?? 30)};
   confirmClearSamples = false;
   formError = "";
   confirmDeleteId = null;
@@ -246,7 +421,9 @@ function editItem(it) {
 }
 function resetForm() {
   editing = null;
-  form = {name: "", date: fmtDate(new Date()), amount: "", currency: form.currency, cycle: form.cycle};
+  form = {name: "", date: fmtDate(new Date()), amount: "", currency: form.currency,
+    cycle: form.cycle, customDays: form.customDays, category: form.category,
+    trial: false, autoRenew: form.autoRenew};
   formError = "";
 }
 function saveItem() {
@@ -256,15 +433,24 @@ function saveItem() {
   if (!d) { formError = "日期写成 2027-01-15 这样"; $metrix.invalidate(); return; }
   const amt = form.amount === "" || form.amount === null ? null : Number(form.amount);
   if (form.amount !== "" && form.amount !== null && !Number.isFinite(amt)) { formError = "金额填数字"; $metrix.invalidate(); return; }
+  let customDays;
+  if (form.cycle === "custom") {
+    customDays = Math.round(Number(form.customDays));
+    if (!Number.isFinite(customDays) || customDays <= 0) { formError = "自定义天数填正整数"; $metrix.invalidate(); return; }
+  }
   const fields = {name, date: fmtDate(d),
     amount: amt === null ? null : Math.round(amt * 100) / 100,
-    currency: form.currency, cycle: form.cycle};
+    currency: form.currency, cycle: form.cycle,
+    category: CATEGORIES.includes(form.category) ? form.category : "其他",
+    trial: form.trial === true, autoRenew: form.autoRenew === true};
+  if (customDays) fields.customDays = customDays;
   if (editing) {
-    if (editing.date !== fields.date) delete loadStore().notified[editing.id];
+    if (editing.date !== fields.date || editing.trial !== fields.trial) delete loadStore().notified[editing.id];
     Object.assign(editing, fields);
+    if (fields.cycle !== "custom") delete editing.customDays;
     showForm = false;
   } else {
-    loadStore().items.push({id: uid(), ...fields, sample: false});
+    loadStore().items.push(normalize({id: uid(), ...fields, sample: false}));
   }
   saveStore();
   resetForm();
@@ -273,9 +459,13 @@ function saveItem() {
 }
 function renewItem(it) {
   if (it.cycle === "once") return;
-  const next = addMonths(it.date, it.cycle === "monthly" ? 1 : 12);
+  let next = null;
+  if (it.cycle === "weekly") next = addDays(it.date, 7);
+  else if (it.cycle === "custom") { const n = cycleDays(it); next = n ? addDays(it.date, n) : null; }
+  else next = addMonths(it.date, it.cycle === "monthly" ? 1 : it.cycle === "quarterly" ? 3 : 12);
   if (!next) return;
   it.date = next;
+  it.trial = false; // renewing a trial turns it into a paid subscription
   delete loadStore().notified[it.id];
   saveStore();
   $metrix.invalidate();
@@ -294,8 +484,14 @@ function clearSamples() {
   $metrix.invalidate();
 }
 
-function daysText(d) {
+function daysText(it, d) {
   if (d === null) return "日期不对";
+  if (it.trial) {
+    if (d < 0) return `试用已结束 ${-d} 天`;
+    if (d === 0) return "试用今天结束";
+    if (d === 1) return "试用明天结束";
+    return `试用还有 ${d} 天`;
+  }
   if (d < 0) return `已过期 ${-d} 天`;
   if (d === 0) return "今天到期";
   if (d === 1) return "明天到期";
@@ -309,7 +505,7 @@ function rowActions(it) {
   }
   const menu = [];
   if (!it.sample) menu.push({label: "编辑", onClick: () => { editItem(it); showForm = true; $metrix.invalidate(); }});
-  if (it.cycle !== "once") menu.push({label: "续费", onClick: () => renewItem(it)});
+  if (it.cycle !== "once") menu.push({label: it.trial ? "已转正续费" : "续费", onClick: () => renewItem(it)});
   menu.push({label: "删除", danger: true, onClick: () => { confirmDeleteId = it.id; $metrix.invalidate(); }});
   return h("ButtonBase", {label: it.name + "的操作", tooltip: it.cycle === "once" ? "删除" : "续费或删除",
       width: 24, height: 24, shrink: 0, radius: 5, alignItems: "center", justify: "center",
@@ -318,18 +514,25 @@ function rowActions(it) {
 }
 function infoRow({it, d}, tint) {
   const amount = fmtMoney(it.amount, it.currency);
-  const detail = it.date + " · " + (CYCLE_LABEL[it.cycle] || "");
+  const rv = remainingValue(it);
+  const detail = it.date + " · " + cycleLabel(it) + " · " + (it.category || "其他")
+    + (it.cycle !== "once" ? (it.autoRenew ? " · 自动续费" : " · 手动续费") : "");
+  const valueLine = rv
+    ? `剩余价值 ${fmtMoney(Math.round(rv.remain * 100) / 100, it.currency)} · 已用 ${fmtMoney(Math.round(rv.used * 100) / 100, it.currency)}`
+    : null;
   return h("Row", {key: it.id, fillWidth: true, alignItems: "center", gap: 8, paddingY: 6,
       paddingX: 4, radius: 6, hover: {background: "surfaceHover"}},
     h("Column", {grow: 1, basis: 0, minWidth: 0, gap: 2},
       h("Row", {fillWidth: true, alignItems: "center", gap: 5},
         h("Text", {fontSize: 13, fontWeight: 600, minWidth: 0, tw: "truncate", tooltip: it.name}, it.name),
+        it.trial ? h("Text", {fontSize: 10, textColor: "danger", shrink: 0}, "试用期") : null,
         it.sample ? h("Text", {fontSize: 10, textColor: "textMuted", shrink: 0}, "示例") : null),
-      h("Text", {fontSize: 11, textColor: "textMuted", tw: "tabular-nums truncate", tooltip: detail}, detail)),
+      h("Text", {fontSize: 11, textColor: "textMuted", tw: "tabular-nums truncate", tooltip: detail}, detail),
+      valueLine ? h("Text", {fontSize: 11, textColor: "textMuted", tw: "tabular-nums truncate", tooltip: valueLine}, valueLine) : null),
     confirmDeleteId === it.id ? null
       : h("Box", {shrink: 0, radius: 5, paddingX: tint ? 6 : 0, paddingY: 3,
           background: tint || "transparent"},
-        h("Text", {fontSize: 11, fontWeight: 500, textColor: tint ? "text" : "textMuted"}, daysText(d))),
+        h("Text", {fontSize: 11, fontWeight: 500, textColor: tint ? "text" : "textMuted"}, daysText(it, d))),
     h("Text", {fontSize: 13, fontWeight: 600, minWidth: 58, maxWidth: 92, textAlign: "end", shrink: 0,
       tooltip: amount, tw: "tabular-nums truncate"}, amount || "—"),
     rowActions(it));
@@ -352,33 +555,55 @@ function schedule(items) {
       section("未来 7 天", soon, "#F7A00B29"),
       section("后续到期", later)));
 }
+function toolbar() {
+  const present = CATEGORIES.filter(c => loadStore().items.some(it => it.category === c));
+  return h("Column", {gap: 6},
+    h("Row", {gap: 6, alignItems: "center"},
+      h("Column", {grow: 1, basis: 0, minWidth: 0},
+        h("TextInput", {fillWidth: true, value: searchText, placeholder: "搜索名称",
+          onChange: v => { searchText = v; }})),
+      action("搜索", () => $metrix.invalidate()),
+      searchText ? action("清除", () => { searchText = ""; $metrix.invalidate(); }) : null,
+      h("Column", {width: 104, shrink: 0},
+        h("Select", {items: [{label: "按到期", value: "due"}, {label: "价格高→低", value: "amountDesc"},
+            {label: "价格低→高", value: "amountAsc"}, {label: "按名称", value: "name"}],
+          value: sortBy, onChange: v => { sortBy = v; $metrix.invalidate(); }}))),
+    h("Row", {gap: 5, alignItems: "center"},
+      chip("全部", filterCategory === "全部", () => { filterCategory = "全部"; $metrix.invalidate(); }),
+      present.map(c => chip(c, filterCategory === c,
+        () => { filterCategory = filterCategory === c ? "全部" : c; $metrix.invalidate(); }))));
+}
 function addForm() {
+  const labeled = (label, control, width) => h("Column",
+    width ? {width, gap: 4, shrink: 0} : {grow: 1, basis: 0, minWidth: 0, gap: 4},
+    h("Text", {fontSize: 10, textColor: "textMuted"}, label), control);
   return h("Column", {key: editing?.id || "add", gap: 8},
     editing ? h("Row", {alignItems: "center", gap: 8},
       h("Text", {fontSize: 12.5, fontWeight: 600}, "编辑订阅"),
       h("Spacer", {grow: 1}),
       action("取消", () => { resetForm(); showForm = false; $metrix.invalidate(); }, "textMuted")) : null,
     h("Row", {gap: 8},
-      h("Column", {grow: 1, basis: 0, gap: 4},
-        h("Text", {fontSize: 10, textColor: "textMuted"}, "名字"),
-        h("TextInput", {value: form.name, placeholder: "例如：视频会员",
-          onChange: v => { form.name = v; }})),
-      h("Column", {width: 132, gap: 4, shrink: 0},
-        h("Text", {fontSize: 10, textColor: "textMuted"}, "到期日"),
-        h("DateInput", {value: form.date, onChange: v => { form.date = v; }}))),
+      labeled("名字", h("TextInput", {value: form.name, placeholder: "例如：视频会员",
+        onChange: v => { form.name = v; }})),
+      labeled("到期日", h("DateInput", {value: form.date, onChange: v => { form.date = v; }}), 132)),
     h("Row", {gap: 8},
-      h("Column", {grow: 1, basis: 0, minWidth: 0, gap: 4},
-        h("Text", {fontSize: 10, textColor: "textMuted"}, "金额（可空）"),
-        h("TextInput", {fillWidth: true, value: String(form.amount ?? ""), placeholder: "例如 30",
-          onChange: v => { form.amount = v; }})),
-      h("Column", {width: 140, gap: 4, shrink: 0},
-        h("Text", {fontSize: 10, textColor: "textMuted"}, "货币"),
-        h("Select", {options: ["CNY", "USD"], value: form.currency,
-          onChange: v => { form.currency = v; }})),
-      h("Column", {width: 140, gap: 4, shrink: 0},
-        h("Text", {fontSize: 10, textColor: "textMuted"}, "周期"),
-        h("Select", {items: [{label: "每月", value: "monthly"}, {label: "每年", value: "yearly"}, {label: "一次性", value: "once"}],
-          value: form.cycle, onChange: v => { form.cycle = v; }}))),
+      labeled("金额（可空）", h("TextInput", {fillWidth: true, value: String(form.amount ?? ""), placeholder: "例如 30",
+        onChange: v => { form.amount = v; }})),
+      labeled("货币", h("Select", {options: CURRENCIES, value: form.currency,
+        onChange: v => { form.currency = v; }}), 92),
+      labeled("周期", h("Select", {items: CYCLES.map(c => ({label: CYCLE_LABEL[c], value: c})),
+        value: form.cycle, onChange: v => { form.cycle = v; $metrix.invalidate(); }}), 104)),
+    form.cycle === "custom" ? h("Row", {gap: 8},
+      labeled("自定义天数", h("TextInput", {fillWidth: true, value: String(form.customDays ?? ""),
+        placeholder: "例如 90", onChange: v => { form.customDays = v; }})),
+      h("Text", {fontSize: 10, textColor: "textMuted"}, "每隔这么多天续一次")) : null,
+    h("Row", {gap: 8},
+      labeled("分类", h("Select", {options: CATEGORIES, value: form.category,
+        onChange: v => { form.category = v; }}), 92),
+      labeled("类型", h("Select", {items: [{label: "续费", value: "renew"}, {label: "试用期", value: "trial"}],
+        value: form.trial ? "trial" : "renew", onChange: v => { form.trial = v === "trial"; }}), 104),
+      labeled("续费方式", h("Select", {items: [{label: "手动续费", value: "manual"}, {label: "自动续费", value: "auto"}],
+        value: form.autoRenew ? "auto" : "manual", onChange: v => { form.autoRenew = v === "auto"; }}), 104)),
     formError ? h("Text", {fontSize: 11, textColor: "danger"}, formError) : null,
     h("Row", {gap: 8, alignItems: "center"},
       primary(editing ? "保存" : "添加", saveItem),
@@ -386,10 +611,15 @@ function addForm() {
 }
 function render(env) {
   loadStore();
-  const items = sortedItems();
-  const hasSamples = items.some(x => x.sample);
-  const nearest = items.map(it => ({it, d: daysLeft(it.date)})).filter(x => x.d !== null).sort((a, b) => a.d - b.d)[0];
+  const all = sortedItems();
+  const items = visibleItems();
+  const hasSamples = all.some(x => x.sample);
+  const nearest = all.map(it => ({it, d: daysLeft(it.date)})).filter(x => x.d !== null).sort((a, b) => a.d - b.d)[0];
   const trayTitle = !nearest ? "订阅提醒"
+    : nearest.it.trial
+      ? (nearest.d < 0 ? `⚠ 试用已结束 ${-nearest.d}天 · ${nearest.it.name}`
+        : nearest.d === 0 ? `⚠ 试用今天结束 · ${nearest.it.name}`
+        : `⏰ 试用 ${nearest.d}天 · ${nearest.it.name}`)
     : nearest.d < 0 ? `⚠ 已过期 ${-nearest.d}天 · ${nearest.it.name}`
     : nearest.d === 0 ? `⚠ 今天到期 · ${nearest.it.name}`
     : nearest.d <= 7 ? `⏰ ${nearest.d}天 · ${nearest.it.name}`
@@ -401,17 +631,20 @@ function render(env) {
       error: "",
       menu: [{label: "刷新", onClick: () => { notifyDue(); $metrix.invalidate(); }},
         {separator: true},
-        {label: items.length ? `共 ${items.length} 个订阅` : "还没有订阅", disabled: true}],
+        {label: all.length ? `共 ${all.length} 个订阅` : "还没有订阅", disabled: true}],
     },
     panel: h("Column", {preferredWidth: 396, gap: 10, padding: 12, fillWidth: true},
       h("Row", {alignItems: "center", gap: 6},
         h("Text", {fontSize: 15, fontWeight: 600}, editing ? "编辑订阅" : showForm ? "添加订阅" : "订阅提醒"),
-        !showForm && items.length > 0 ? h("Text", {fontSize: 12, textColor: "textMuted"}, items.length + " 项") : null,
+        !showForm && all.length > 0 ? h("Text", {fontSize: 12, textColor: "textMuted"},
+          items.length === all.length ? all.length + " 项" : items.length + " / " + all.length + " 项") : null,
         h("Spacer", {grow: 1}),
         showForm ? action("收起", () => { resetForm(); showForm = false; $metrix.invalidate(); })
           : primary("+ 添加订阅", () => { showForm = true; $metrix.invalidate(); })),
-      showForm ? addForm() : items.length ? spending() : null,
+      showForm ? addForm() : all.length ? spending() : null,
+      !showForm && all.length ? toolbar() : null,
       items.length ? schedule(items)
+        : all.length && !showForm ? h("Text", {fontSize: 12, textColor: "textMuted"}, "没有符合搜索/分类的订阅。")
         : !showForm ? h("Text", {fontSize: 12, textColor: "textMuted"}, "还没有订阅，添加第一条即可查看到期提醒。") : null,
       h("Divider", {orientation: "horizontal"}),
       h("Row", {gap: 4, alignItems: "center"},
@@ -423,6 +656,7 @@ function render(env) {
             action("清空示例数据", () => { confirmClearSamples = true; $metrix.invalidate(); })))
           : h("Text", {fontSize: 10, textColor: "textMuted"}, "仅存本机  ·  到期前 7、3、1 天和当天提醒"),
         h("Spacer", {grow: 1}),
+        action("导入 CSV", () => { void importCsv(); }),
         action("导出 CSV", () => { void exportCsv(); }))),
   };
 }

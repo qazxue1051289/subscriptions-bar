@@ -2,29 +2,51 @@
 
 ## 中文
 
-菜单栏订阅提醒：把视频会员、云服务器等续费记下来，菜单栏显示最近到期的一项，面板按到期分组并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。不联网、无账号，数据只存本机。
+菜单栏订阅提醒：把视频会员、云服务器、域名等续费记下来，菜单栏显示最近到期的一项，面板按到期分组、显示每项的剩余价值，并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。不联网、无账号，数据只存本机。
 
-**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、续费日期、价格、币种和周期即可添加；行内 ··· 菜单可续费、编辑、删除；可导出 CSV。自带示例数据，一键清空。
+**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、到期日、价格、币种、周期、分类、类型和续费方式即可添加；行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
+
+**v1.5.0 新增**：
+
+- 周期补全：每周、每月、每季、每年、自定义天数、一次性
+- 币种补全：人民币、美元、欧元、港币、日元、英镑、台币、韩元、澳元、加元、新加坡元
+- 分类标签：会员 / VPS / 域名 / 软件 / 其他，可按分类筛选
+- 剩余价值：每项显示剩余价值与已用价值（续费价 × 剩余天数 ÷ 周期天数）
+- CSV 导入：可读回导出的文件（兼容旧版 6 列格式），格式不对的行跳过并报数
+- 搜索排序：按名称搜索，按到期 / 价格 / 名称排序
+- 试用期提醒：试用结束前单独通知「不想续费记得取消」，和续费提醒区分
+- 自动续费标记：区分自动扣款与手动续费，通知里写明
+
+旧版本存的数据升级后自动补默认值，不会丢。
 
 ## English
 
 A menu-bar dashboard for subscription and renewal reminders — with no
 network, no account, no key, and no data leaving your machine. The menu bar
-shows the nearest renewal (e.g. "⏰ 3天 · 视频会员", or a warning when
-something is due today or overdue). The panel groups renewals by date — overdue,
-due today or within seven days, and later — and shows monthly and yearly
-totals per currency. Local notifications arrive 7, 3 and 1 days before a
-renewal and on the due date.
+shows the nearest renewal (e.g. "⏰ 3天 · 视频会员", trial endings as
+"⏰ 试用 3天 · …", or a warning when something is due today or overdue).
+The panel groups renewals by date — overdue, due today or within seven
+days, and later — shows each item's remaining and used value
+(price × days left ÷ cycle days), and totals monthly and yearly spend
+per currency. Local notifications arrive 7, 3 and 1 days before a
+renewal and on the due date; trial reminders say to cancel if you do
+not want to pay, and auto-renew items say they charge automatically.
 
 To add a subscription, enter its name, renewal date, price, currency
-(CNY or USD) and cycle (monthly, yearly or one-off). Collapse the form to
-see more renewals. Open the ··· menu and choose 续费 to advance a monthly
-or yearly renewal by one cycle (January 31 renews to February 28). To
-remove a subscription, choose 删除 and then 确认删除.
+(CNY, USD, EUR, HKD, JPY, GBP, TWD, KRW, AUD, CAD, SGD), cycle
+(weekly, monthly, quarterly, yearly, custom days, or one-off), category
+（会员 / VPS / 域名 / 软件 / 其他）, type (renewal or trial) and renewal mode
+(manual or auto-renew). Search by name, filter by category, and sort by
+due date, price or name from the toolbar. Open the ··· menu to edit,
+renew (advance one cycle; renewing a trial converts it to paid) or
+delete an item.
 
-Export CSV saves the current list as a UTF-8 CSV (with BOM, so Excel on Windows opens Chinese
-correctly) to a location you pick in a save dialog — a one-off export, not
-a sync.
+Export CSV saves the full list as UTF-8 with BOM (Excel on Windows opens
+the Chinese correctly). Import CSV reads that file back — older
+6-column exports too — skipping and counting malformed rows, so moving
+to a new machine does not mean re-typing everything. Both are one-off
+local file dialogs, not a sync. Data stored by older versions is
+upgraded in place with defaults; nothing is lost.
 
 ## Privacy
 
@@ -34,7 +56,7 @@ This is the point of the board:
   machine. It is never written into the `.bar` file, never uploaded, never
   synced anywhere.
 - The `.bar` ships with **sample data only** (generic names like 视频会员
-  and 云服务器, clearly marked 示例）. One tap on 清空示例数据 removes all
+  and 云服务器， clearly marked 示例）. One tap on 清空示例数据 removes all
   of it; what you add afterwards exists only on your machine.
 - If this board is published to a registry, the registry copy contains the
   samples and nothing else. Your own list never leaves your device.
@@ -43,24 +65,31 @@ This is the point of the board:
 
 ## Money
 
-Each item has an amount, a currency and a cycle. Monthly total = monthly
-items + yearly items / 12; yearly total = yearly items + monthly items ×
-12. One-off items are listed with their amount but do not count into the
-recurring totals. Amount 0 means free / no charge.
+Each item has an amount, a currency and a cycle. Monthly totals convert
+every cycle: weekly × 52/12, monthly × 1, quarterly ÷ 3, yearly ÷ 12,
+custom days by length. Yearly total = monthly × 12. One-off items are
+listed with their amount but do not count into the recurring totals.
+Amount 0 means free / no charge. Remaining value = price × days left ÷
+cycle days, measured against the actual period ending on the due date.
 
 ## Install
 
 Download `subscriptions.bar` and double-click it, or install it from
-[Awesome.Metrix.Bar](https://awesome.metrix.bar/dashboards/subscriptions)
-once it is listed there. No key, no login, no setup.
+[Awesome.Metrix.Bar](https://awesome.metrix.bar/dashboards/subscriptions).
+No key, no login, no setup.
 
 ## Previews
 
-![Panel list](previews/preview-1.png)
-![Add form](previews/preview-2.png)
+![Panel list, light](previews/preview-light.png)
+![Panel list, dark](previews/preview-dark.png)
 
 ## Version history
 
+- **1.5.0** — Weekly/quarterly/custom cycles; 11 currencies; categories
+  with filter; remaining value per item; CSV import (reads back exports,
+  old format too); search and sort; trial-end reminders; auto-renew flag.
+  Old stored data upgrades in place.
+- **1.4.1** — Bilingual title and description, Chinese first.
 - **1.2.1** — Panel material changed from glass to solid, so it looks the
   same everywhere (glass is translucent and the desktop wallpaper showed
   through).
