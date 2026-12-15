@@ -1,12 +1,12 @@
-<bar protocol-version="0" version="1.5.0" id="subscriptions" title="Subscriptions · 订阅提醒"
+<bar protocol-version="0" version="1.5.1" id="subscriptions" title="Subscriptions · 订阅提醒"
      category="productivity" description="订阅提醒看板：会员、VPS、域名等续费记在本机，菜单栏显示最近到期，剩余价值、分类筛选、搜索排序、试用期提醒、CSV 导入导出，提前 7、3、1 天和到期当天本地通知，不联网、数据不出本机。Subscription and renewal reminders on your machine: remaining value, categories, search, trial-end alerts, CSV import/export, local notifications 7, 3 and 1 days before each renewal. No network, no account."
      license="MIT" refresh="1h" keep-alive="true" material="solid"
      icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyIDJhMTAgMTAgMCAxIDAgMTAgMTBBMTAgMTAgMCAwIDAgMTIgMlpNMTIgN3Y1bDMgMyIgc3Ryb2tlPSIjMEU3QzZCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=">
   <docs><![CDATA[Subscriptions · 订阅提醒 — 续费倒计时、剩余价值与支出统计，只存本机。Renewal countdowns, remaining value and spending totals, stored only on this machine.
 
-中文：菜单栏显示最近到期的一项，例如「⏰ 3天 · 视频会员」，试用期会显示「⏰ 试用 3天 · …」。面板按已过期/未来 7 天/后续到期分组，每项显示剩余价值与已用价值（续费价 × 剩余天数 ÷ 周期天数），顶部统计各币种月均与全年支出。点 + 添加订阅 填名字、到期日、金额、货币、周期、分类、类型（续费/试用期）和续费方式（手动/自动）；周期可选每周、每月、每季、每年、自定义天数、一次性；货币含人民币、美元、欧元、港币、日元等。面板上方可按名称搜索、按分类筛选、按到期或价格排序。行内 ··· 菜单可编辑、续费（按周期推进到期日，试用期续费即转正）、删除。导出 CSV 保存全部字段；导入 CSV 可读回导出的文件（也兼容旧版 6 列格式），格式不对的行会跳过并报数，换机器迁移不用重填。
+中文：菜单栏显示最近到期的一项，例如「⏰ 3天 · 视频会员」，试用期会显示「⏰ 试用 3天 · …」。面板按已过期/未来 7 天/后续到期分组，每项显示剩余价值与已用价值（续费价 × 剩余天数 ÷ 周期天数），顶部统计各币种月均与全年支出。点 + 添加订阅 填名字、到期日、金额、货币、周期、分类、类型（续费/试用期）和续费方式（手动/自动）；到期日可直接手动输入（如 2028-01-06），也可用年份/月份下拉和 +1年/+5年 快捷跳转，或点日历选；周期可选每周、每月、每季、每年、自定义天数、一次性；货币含人民币、美元、欧元、港币、日元等。面板上方可按名称搜索、按分类筛选、按到期或价格排序。行内 ··· 菜单可编辑、续费（按周期推进到期日，试用期续费即转正）、删除。导出 CSV 保存全部字段；导入 CSV 可读回导出的文件（也兼容旧版 6 列格式），格式不对的行会跳过并报数，换机器迁移不用重填。
 
-English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员", and trial endings as "⏰ 试用 3天 · …". The panel groups items by overdue / next 7 days / later, shows each item's remaining and used value (price x days left / cycle days), and totals monthly and yearly spend per currency. Add items with name, date, amount, currency, cycle, category, type (renewal or trial) and renewal mode (manual or auto-renew). Cycles: weekly, monthly, quarterly, yearly, custom days, one-off. Currencies include CNY, USD, EUR, HKD, JPY and more. Search by name, filter by category, sort by due date or price. The ··· menu edits, renews (advances one cycle; renewing a trial converts it to paid) or deletes. Export CSV saves every field; Import CSV reads that file back (older 6-column exports too), skipping and counting malformed rows.
+English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员", and trial endings as "⏰ 试用 3天 · …". The panel groups items by overdue / next 7 days / later, shows each item's remaining and used value (price x days left / cycle days), and totals monthly and yearly spend per currency. Add items with name, date, amount, currency, cycle, category, type (renewal or trial) and renewal mode (manual or auto-renew). The date can be typed directly (e.g. 2028-01-06), picked from the calendar, or set with the year/month dropdowns and +1/+5 year jumps. Cycles: weekly, monthly, quarterly, yearly, custom days, one-off. Currencies include CNY, USD, EUR, HKD, JPY and more. Search by name, filter by category, sort by due date or price. The ··· menu edits, renews (advances one cycle; renewing a trial converts it to paid) or deletes. Export CSV saves every field; Import CSV reads that file back (older 6-column exports too), skipping and counting malformed rows.
 
 提醒：提前 7、3、1 天和到期当天发本地通知。试用期通知会单独写明「不想续费记得取消」；自动续费写明自动扣款，手动续费写明需手动续费。示例数据不触发提醒。Reminders are local notifications 7, 3 and 1 days before, plus the due day. Trial reminders say to cancel if you do not want to pay; auto-renew items say they charge automatically. Samples never notify.
 
@@ -17,7 +17,9 @@ English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员"
 日期为 YYYY-MM-DD，按本地日历天计算剩余天数。Dates are plain YYYY-MM-DD; days left counts local calendar days.]]></docs>
   <script apis="match-media localStorage notification dialog"><![CDATA[
 // Subscriptions · 订阅提醒 for Metrix.Bar. MIT License.
-// v1.5.0: weekly/quarterly/custom cycles, more currencies, categories with
+// v1.5.1: date can be typed manually (2028-01-06) with year/month dropdowns
+// and +1/+5 year jumps, so far-off renewals no longer need month-by-month
+// calendar paging. v1.5.0: weekly/quarterly/custom cycles, more currencies, categories with
 // filter, remaining value, CSV import, search & sort, trial-end reminders,
 // auto-renew flag. No network at all: data lives in localStorage,
 // reminders are local desktop notifications. The .bar ships with SAMPLE
@@ -40,7 +42,7 @@ function pad2(n) { return String(n).padStart(2, "0"); }
 function fmtDate(d) { return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
 function parseDate(s) {
   if (typeof s !== "string") return null;
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s.trim());
+  const m = /^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})$/.exec(s.trim());
   if (!m) return null;
   const d = new Date(+m[1], +m[2] - 1, +m[3]);
   if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
@@ -577,15 +579,42 @@ function addForm() {
   const labeled = (label, control, width) => h("Column",
     width ? {width, gap: 4, shrink: 0} : {grow: 1, basis: 0, minWidth: 0, gap: 4},
     h("Text", {fontSize: 10, textColor: "textMuted"}, label), control);
+  // Date entry: type it directly, pick from the calendar, or jump by
+  // year/month — the native calendar only pages one month at a time,
+  // which is painful for renewals years away.
+  const curDate = parseDate(form.date) || new Date();
+  const curYear = curDate.getFullYear(), curMonth = curDate.getMonth() + 1;
+  const yearItems = [];
+  for (let y = curYear - 5; y <= curYear + 15; y++) yearItems.push({label: y + "年", value: String(y)});
+  const monthItems = [];
+  for (let m = 1; m <= 12; m++) monthItems.push({label: m + "月", value: String(m)});
+  const setYearMonth = (y, m) => {
+    const last = new Date(y, m, 0).getDate();
+    form.date = fmtDate(new Date(y, m - 1, Math.min(curDate.getDate(), last)));
+    formError = "";
+    $metrix.invalidate();
+  };
   return h("Column", {key: editing?.id || "add", gap: 8},
     editing ? h("Row", {alignItems: "center", gap: 8},
       h("Text", {fontSize: 12.5, fontWeight: 600}, "编辑订阅"),
       h("Spacer", {grow: 1}),
       action("取消", () => { resetForm(); showForm = false; $metrix.invalidate(); }, "textMuted")) : null,
     h("Row", {gap: 8},
-      labeled("名字", h("TextInput", {value: form.name, placeholder: "例如：视频会员",
-        onChange: v => { form.name = v; }})),
-      labeled("到期日", h("DateInput", {value: form.date, onChange: v => { form.date = v; }}), 132)),
+      labeled("名字", h("TextInput", {fillWidth: true, value: form.name, placeholder: "例如：视频会员",
+        onChange: v => { form.name = v; }}))),
+    h("Row", {gap: 8},
+      labeled("到期日（可手动输入）", h("TextInput", {fillWidth: true, value: form.date,
+        placeholder: "2028-01-06", onChange: v => { form.date = v; }})),
+      labeled("日历选择", h("DateInput", {value: parseDate(form.date) ? form.date : fmtDate(curDate),
+        onChange: v => { form.date = v; $metrix.invalidate(); }}), 132)),
+    h("Row", {gap: 8, alignItems: "end"},
+      labeled("年份", h("Select", {items: yearItems, value: String(curYear),
+        onChange: v => setYearMonth(+v, curMonth)}), 92),
+      labeled("月份", h("Select", {items: monthItems, value: String(curMonth),
+        onChange: v => setYearMonth(curYear, +v)}), 76),
+      action("-1年", () => setYearMonth(curYear - 1, curMonth)),
+      action("+1年", () => setYearMonth(curYear + 1, curMonth)),
+      action("+5年", () => setYearMonth(curYear + 5, curMonth))),
     h("Row", {gap: 8},
       labeled("金额（可空）", h("TextInput", {fillWidth: true, value: String(form.amount ?? ""), placeholder: "例如 30",
         onChange: v => { form.amount = v; }})),
