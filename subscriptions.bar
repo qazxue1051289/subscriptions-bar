@@ -1,4 +1,4 @@
-<bar protocol-version="0" version="1.5.10" id="subscriptions" title="Subscriptions · 订阅提醒"
+<bar protocol-version="0" version="1.5.11" id="subscriptions" title="Subscriptions · 订阅提醒"
      category="productivity" description="订阅提醒看板：会员、VPS、域名等续费记在本机，菜单栏显示最近到期，剩余价值、分类筛选、搜索排序、试用期提醒、关联账号、渠道/网址、开始日期、CSV 导入导出，提前 7、3、1 天和到期当天本地通知，提醒检查间隔可选（手动/1/6/12 小时），不联网、数据不出本机。Subscription and renewal reminders on your machine: remaining value, categories, search, trial-end alerts, linked account, channel/link, start date, CSV import/export, local notifications 7, 3 and 1 days before each renewal, selectable reminder-check interval (manual/1/6/12 hours). No network, no account."
      license="MIT" refresh="1h" keep-alive="true" material="solid" open-mode="window" window-style="frameless"
      icon="ri:calendar-check-line">
@@ -695,7 +695,10 @@ function schedule(items) {
       h("Text", {fontSize: 11, fontWeight: 600, textColor: "textMuted"}, label + " · " + rows.length + " 项"),
       h("Box", {height: 1, background: "border", grow: 1})),
     rows.map(row => infoRow(row, tint))) : null;
-  return h("Scroll", {maxHeight: showForm ? 168 : 320, minHeight: 0, fillWidth: true},
+  // v1.5.11: list was capped at 320px, so the furthest-due items sat
+  // below the fold and looked missing in "全部" (visible under category
+  // filter where the list is short). Taller scroll area in window mode.
+  return h("Scroll", {maxHeight: showForm ? 168 : 560, minHeight: 0, fillWidth: true},
     h("Column", {gap: 4, fillWidth: true},
       section("已过期", overdue, "#F54A6829"),
       section("未来 7 天", soon, "#F7A00B29"),

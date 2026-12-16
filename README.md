@@ -173,3 +173,7 @@ MIT. See [LICENSE](LICENSE).
 **v1.5.10**：购买渠道与网址/地址合并为一个「渠道/网址」选填字段（旧数据自动合并，CSV 兼容旧双列）；图标改命名图标 ri:calendar-check-line、窗口改 frameless（悬停置顶/关闭，同 Speedtest）。
 
 - **1.5.10** — Purchase channel and link/address merged into one channel/link field (old data auto-merged, CSV still reads old two columns); named ri:calendar-check-line icon and frameless window (hover pin/close, like Speedtest).
+
+**v1.5.11**：列表高度 320→560，最远到期的订阅不再被折叠在下方看着像漏项（「全部」里其实有，只是要滚动）。
+
+- **1.5.11** — List height 320→560 so furthest-due items no longer hide below the fold looking missing in All.
