@@ -4,7 +4,9 @@
 
 菜单栏订阅提醒：把视频会员、云服务器、域名等续费记下来，菜单栏显示最近到期的一项，面板按到期分组、显示每项的剩余价值，并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。不联网、无账号，数据只存本机。
 
-**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、关联账号（选填，记这个会员绑的邮箱/手机号，同名订阅靠它区分）、到期日、价格、币种、周期、分类、类型和续费方式即可添加；到期日可直接手动输入（如 `2028-01-06`，也认 `2028/1/6`），或点旁边日历选，选几年后的日期不用一个月一个月翻。搜索可按名称或关联账号搜，列表和到期通知都会显示账号。行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
+**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、关联账号（选填，记这个会员绑的邮箱/手机号，同名订阅靠它区分）、开始日期（选填，多年期或提前续费时填上剩余价值才准）、到期日、价格、币种、周期、分类、类型和续费方式即可添加；开始日期和到期日都可直接手动输入（如 `2028-01-06`，也认 `2028/1/6`），或点旁边日历选，选几年后的日期不用一个月一个月翻。搜索可按名称或关联账号搜，列表和到期通知都会显示账号。行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
+
+**v1.5.4**：新增选填「开始日期」（手动输入 + 日历，编辑可改，CSV 带列、旧格式兼容，旧数据默认空）；剩余价值填了开始日期按真实周期算，没填且剩余超过一个周期时如实算、不再封顶成「已用免费」。
 
 **v1.5.3**：每行 ··· 菜单都有「编辑」（含示例项，编辑保存后示例转为正式订阅）；详情/账号/金额完整换行显示，不再省略截断。
 
@@ -33,16 +35,19 @@ shows the nearest renewal (e.g. "⏰ 3天 · 视频会员", trial endings as
 "⏰ 试用 3天 · …", or a warning when something is due today or overdue).
 The panel groups renewals by date — overdue, due today or within seven
 days, and later — shows each item's remaining and used value
-(price × days left ÷ cycle days), and totals monthly and yearly spend
+(from the real start-to-due period when a start date is set; otherwise
+price × days left ÷ cycle days, uncapped beyond one cycle), and totals monthly and yearly spend
 per currency. Local notifications arrive 7, 3 and 1 days before a
 renewal and on the due date; trial reminders say to cancel if you do
 not want to pay, and auto-renew items say they charge automatically.
 
 To add a subscription, enter its name, linked account (optional — the
 email or phone the membership is bound to, so same-name items stay
-distinguishable), renewal date (type it directly, e.g. `2028-01-06` or
-`2028/1/6`, or pick from the calendar beside it — no more paging month
-by month for far-off dates), price, currency
+distinguishable), start date (optional; set it for multi-year or
+prepaid-early items so remaining value is exact), renewal date (both
+dates type directly, e.g. `2028-01-06` or `2028/1/6`, or pick from the
+calendar beside them — no more paging month by month for far-off
+dates), price, currency
 (CNY, USD, EUR, HKD, JPY, GBP, TWD, KRW, AUD, CAD, SGD), cycle
 (weekly, monthly, quarterly, yearly, custom days, or one-off), category
 （会员 / VPS / 域名 / 软件 / 其他）, type (renewal or trial) and renewal mode
@@ -79,8 +84,11 @@ Each item has an amount, a currency and a cycle. Monthly totals convert
 every cycle: weekly × 52/12, monthly × 1, quarterly ÷ 3, yearly ÷ 12,
 custom days by length. Yearly total = monthly × 12. One-off items are
 listed with their amount but do not count into the recurring totals.
-Amount 0 means free / no charge. Remaining value = price × days left ÷
-cycle days, measured against the actual period ending on the due date.
+Amount 0 means free / no charge. Remaining value uses the real
+start-to-due period when a start date is set; otherwise price × days
+left ÷ cycle days, measured against the actual period ending on the
+due date and uncapped when more than one cycle remains (used value is
+then unknown and shown as such, never as free).
 
 ## Install
 
@@ -95,6 +103,13 @@ No key, no login, no setup.
 
 ## Version history
 
+- **1.5.4** — Optional start date (typed or calendar, editable, in CSV
+  with old-format import compatibility, empty by default on old data);
+  remaining value uses the real start-to-due period when set, and no
+  longer caps at one cycle (multi-year items showed "used: free").
+- **1.5.3** — Edit on every row menu (samples too; saving an edited
+  sample turns it into a real item); detail/account/amount wrap in full
+  instead of truncating.
 - **1.5.2** — Date entry simplified to type-it + calendar button
   (year/month dropdowns and jump buttons removed as duplicates); new
   optional linked-account field (email/phone) shown in the list,
