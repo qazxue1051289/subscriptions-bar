@@ -2,9 +2,11 @@
 
 ## 中文
 
-菜单栏订阅提醒：把视频会员、云服务器、域名等续费记下来，菜单栏显示最近到期的一项，面板按到期分组、显示每项的剩余价值，并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。不联网、无账号，数据只存本机。
+菜单栏订阅提醒：把视频会员、云服务器、域名等续费记下来，菜单栏显示最近到期的一项，面板按到期分组、显示每项的剩余价值，并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。面板底部可选提醒检查间隔（手动 / 1 小时（默认）/ 6 小时 / 12 小时，存在本机，旧数据默认 1 小时）；选手动时只在点菜单栏「刷新」时检查，手动刷新不受间隔限制；跨过午夜后无论间隔多久都会检查一次并更新天数。不联网、无账号，数据只存本机。
 
 **用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、关联账号（选填，记这个会员绑的邮箱/手机号，同名订阅靠它区分）、开始日期（选填，多年期或提前续费时填上剩余价值才准）、到期日、价格、币种、周期、分类、类型和续费方式即可添加；开始日期和到期日都可直接手动输入（如 `2028-01-06`，也认 `2028/1/6`），或点旁边日历选，选几年后的日期不用一个月一个月翻。搜索可按名称或关联账号搜，列表和到期通知都会显示账号。行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
+
+**v1.5.5**：新图标（圆角方形红蓝底、白日历带勾，标题旁同步显示）；顶部「收起 / + 添加订阅」按钮加大，行内按钮不变；提醒检查间隔可选手动 / 1 / 6 / 12 小时（默认 1 小时），手动刷新绕过间隔，跨午夜必查必更新。
 
 **v1.5.4**：新增选填「开始日期」（手动输入 + 日历，编辑可改，CSV 带列、旧格式兼容，旧数据默认空）；剩余价值填了开始日期按真实周期算，没填且剩余超过一个周期时如实算、不再封顶成「已用免费」。
 
@@ -37,7 +39,12 @@ The panel groups renewals by date — overdue, due today or within seven
 days, and later — shows each item's remaining and used value
 (from the real start-to-due period when a start date is set; otherwise
 price × days left ÷ cycle days, uncapped beyond one cycle), and totals monthly and yearly spend
-per currency. Local notifications arrive 7, 3 and 1 days before a
+per currency. The reminder-check interval at the
+bottom of the panel is selectable — manual, 1 hour (default), 6 or 12
+hours — stored locally (old data defaults to 1 hour); manual checks only
+on Refresh from the menu-bar menu, a manual refresh always bypasses the
+interval, and crossing local midnight always triggers one check and
+refreshes the day counts. Local notifications arrive 7, 3 and 1 days before a
 renewal and on the due date; trial reminders say to cancel if you do
 not want to pay, and auto-renew items say they charge automatically.
 
@@ -103,6 +110,11 @@ No key, no login, no setup.
 
 ## Version history
 
+- **1.5.5** — New icon (rounded red/blue square, white calendar with a
+  check, also beside the panel title); larger top-row buttons
+  （收起 / + 添加订阅； inline row buttons unchanged); selectable
+  reminder-check interval (manual/1h/6h/12h, default 1h), manual Refresh
+  bypasses it, and crossing midnight always checks and updates.
 - **1.5.4** — Optional start date (typed or calendar, editable, in CSV
   with old-format import compatibility, empty by default on old data);
   remaining value uses the real start-to-due period when set, and no
