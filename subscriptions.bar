@@ -1,4 +1,4 @@
-<bar protocol-version="0" version="1.5.2" id="subscriptions" title="Subscriptions · 订阅提醒"
+<bar protocol-version="0" version="1.5.3" id="subscriptions" title="Subscriptions · 订阅提醒"
      category="productivity" description="订阅提醒看板：会员、VPS、域名等续费记在本机，菜单栏显示最近到期，剩余价值、分类筛选、搜索排序、试用期提醒、关联账号、CSV 导入导出，提前 7、3、1 天和到期当天本地通知，不联网、数据不出本机。Subscription and renewal reminders on your machine: remaining value, categories, search, trial-end alerts, linked account, CSV import/export, local notifications 7, 3 and 1 days before each renewal. No network, no account."
      license="MIT" refresh="1h" keep-alive="true" material="solid"
      icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTEyIDJhMTAgMTAgMCAxIDAgMTAgMTBBMTAgMTAgMCAwIDAgMTIgMlpNMTIgN3Y1bDMgMyIgc3Ryb2tlPSIjMEU3QzZCIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvc3ZnPg=">
@@ -17,6 +17,9 @@ English: The menu bar shows the nearest renewal, e.g. "⏰ 3天 · 视频会员"
 日期为 YYYY-MM-DD，按本地日历天计算剩余天数。Dates are plain YYYY-MM-DD; days left counts local calendar days.]]></docs>
   <script apis="match-media localStorage notification dialog"><![CDATA[
 // Subscriptions · 订阅提醒 for Metrix.Bar. MIT License.
+// v1.5.3: edit is on every row menu (samples too; saving an edited
+// sample turns it into a real item), and row text wraps in full instead
+// of truncating — the two-line row has room for the whole account.
 // v1.5.2: date entry simplified to type-it + calendar button (the year/month
 // dropdowns and jump buttons duplicated the typed field); new optional
 // linked-account field (email/phone the membership is bound to) shown in
@@ -218,7 +221,7 @@ function spending() {
     h("Text", {fontSize: 11, fontWeight: 500, textColor: "textMuted"}, label),
     currencies.map(c => {
       const value = (CUR_SYMBOL[c] || c + " ") + fmtTotal(t[c][period]);
-      return h("Text", {fontSize: 20, fontWeight: 600, tw: "tabular-nums truncate", tooltip: c + " " + value}, value);
+      return h("Text", {fontSize: 20, fontWeight: 600, tw: "tabular-nums", tooltip: c + " " + value}, value);
     }));
   return h("Row", {fillWidth: true, paddingX: 12, paddingY: 10, radius: 9, gap: 12,
       borderWidth: 1, borderColor: "border"},
@@ -459,6 +462,7 @@ function saveItem() {
   if (editing) {
     if (editing.date !== fields.date || editing.trial !== fields.trial) delete loadStore().notified[editing.id];
     Object.assign(editing, fields);
+    editing.sample = false; // an edited sample becomes a real subscription
     if (fields.cycle !== "custom") delete editing.customDays;
     showForm = false;
   } else {
@@ -515,11 +519,10 @@ function rowActions(it) {
       action("取消", () => { confirmDeleteId = null; $metrix.invalidate(); }),
       action("确认删除", () => deleteItem(it), "danger"));
   }
-  const menu = [];
-  if (!it.sample) menu.push({label: "编辑", onClick: () => { editItem(it); showForm = true; $metrix.invalidate(); }});
+  const menu = [{label: "编辑", onClick: () => editItem(it)}];
   if (it.cycle !== "once") menu.push({label: it.trial ? "已转正续费" : "续费", onClick: () => renewItem(it)});
   menu.push({label: "删除", danger: true, onClick: () => { confirmDeleteId = it.id; $metrix.invalidate(); }});
-  return h("ButtonBase", {label: it.name + "的操作", tooltip: it.cycle === "once" ? "删除" : "续费或删除",
+  return h("ButtonBase", {label: it.name + "的操作", tooltip: "编辑、续费或删除",
       width: 24, height: 24, shrink: 0, radius: 5, alignItems: "center", justify: "center",
       popoverMenuButton: menu, hover: {background: "surfacePressed"}},
     h("Text", {fontSize: 13, fontWeight: 600, textColor: "textMuted"}, "···"));
@@ -537,17 +540,17 @@ function infoRow({it, d}, tint) {
       paddingX: 4, radius: 6, hover: {background: "surfaceHover"}},
     h("Column", {grow: 1, basis: 0, minWidth: 0, gap: 2},
       h("Row", {fillWidth: true, alignItems: "center", gap: 5},
-        h("Text", {fontSize: 13, fontWeight: 600, minWidth: 0, tw: "truncate", tooltip: it.name}, it.name),
+        h("Text", {fontSize: 13, fontWeight: 600, minWidth: 0}, it.name),
         it.trial ? h("Text", {fontSize: 10, textColor: "danger", shrink: 0}, "试用期") : null,
         it.sample ? h("Text", {fontSize: 10, textColor: "textMuted", shrink: 0}, "示例") : null),
-      h("Text", {fontSize: 11, textColor: "textMuted", tw: "tabular-nums truncate", tooltip: detail}, detail),
-      valueLine ? h("Text", {fontSize: 11, textColor: "textMuted", tw: "tabular-nums truncate", tooltip: valueLine}, valueLine) : null),
+      h("Text", {fontSize: 11, textColor: "textMuted", tw: "tabular-nums"}, detail),
+      valueLine ? h("Text", {fontSize: 11, textColor: "textMuted", tw: "tabular-nums"}, valueLine) : null),
     confirmDeleteId === it.id ? null
       : h("Box", {shrink: 0, radius: 5, paddingX: tint ? 6 : 0, paddingY: 3,
           background: tint || "transparent"},
         h("Text", {fontSize: 11, fontWeight: 500, textColor: tint ? "text" : "textMuted"}, daysText(it, d))),
-    h("Text", {fontSize: 13, fontWeight: 600, minWidth: 58, maxWidth: 92, textAlign: "end", shrink: 0,
-      tooltip: amount, tw: "tabular-nums truncate"}, amount || "—"),
+    h("Text", {fontSize: 13, fontWeight: 600, minWidth: 58, textAlign: "end", shrink: 0,
+      tw: "tabular-nums"}, amount || "—"),
     rowActions(it));
 }
 function schedule(items) {
