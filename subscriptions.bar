@@ -1,4 +1,4 @@
-<bar protocol-version="0" version="1.5.5" id="subscriptions" title="Subscriptions · 订阅提醒"
+<bar protocol-version="0" version="1.5.6" id="subscriptions" title="Subscriptions · 订阅提醒"
      category="productivity" description="订阅提醒看板：会员、VPS、域名等续费记在本机，菜单栏显示最近到期，剩余价值、分类筛选、搜索排序、试用期提醒、关联账号、开始日期、CSV 导入导出，提前 7、3、1 天和到期当天本地通知，提醒检查间隔可选（手动/1/6/12 小时），不联网、数据不出本机。Subscription and renewal reminders on your machine: remaining value, categories, search, trial-end alerts, linked account, start date, CSV import/export, local notifications 7, 3 and 1 days before each renewal, selectable reminder-check interval (manual/1/6/12 hours). No network, no account."
      license="MIT" refresh="1h" keep-alive="true" material="solid" open-mode="window" window-style="standard"
      icon="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRDkyQjNBIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMUQ2RkRDIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIyIiByeD0iNSIgZmlsbD0idXJsKCNnKSIvPjxwYXRoIGQ9Ik04LjUgNC44djNNMTUuNSA0Ljh2MyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHJlY3QgeD0iNS41IiB5PSI2LjUiIHdpZHRoPSIxMyIgaGVpZ2h0PSIxMiIgcng9IjIiIGZpbGw9IiNGRkZGRkYiLz48cGF0aCBkPSJNNS41IDEwaDEzIiBzdHJva2U9IiNEOTJCM0EiIHN0cm9rZS13aWR0aD0iMS42Ii8+PHBhdGggZD0iTTkuMiAxNC4ybDIgMiAzLjYtMy42IiBmaWxsPSJub25lIiBzdHJva2U9IiMxRDZGREMiIHN0cm9rZS13aWR0aD0iMS45IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=">
@@ -104,8 +104,8 @@ function cycleLabel(it) {
 }
 // Remaining value. With a start date, use the real start-to-due period:
 // remain = price x days left / period days, used = price - remain.
-// Without one, fall back to price x days left / cycle days (same formula
-// as the asicordx remaining-value calculator) — uncapped, so a multi-year
+// Without one, fall back to price x days left / cycle days — uncapped,
+// so a multi-year
 // or prepaid-early item (days left beyond one cycle) shows its true
 // remaining value instead of capping at the price with "used: free";
 // used is unknown then, so it comes back null. Null when N/A.
