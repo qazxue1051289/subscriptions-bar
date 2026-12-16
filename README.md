@@ -152,3 +152,5 @@ No key, no login, no setup.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+- **1.5.7**：面板图标改图片渲染不再黑方块，窗口图标补尺寸
