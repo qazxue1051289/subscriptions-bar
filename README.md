@@ -4,7 +4,9 @@
 
 菜单栏订阅提醒：把视频会员、云服务器、域名等续费记下来，菜单栏显示最近到期的一项，面板按到期分组、显示每项的剩余价值，并统计月均/年支出，提前 7、3、1 天和到期当天发本地通知。面板底部可选提醒检查间隔（手动 / 1 小时（默认）/ 6 小时 / 12 小时，存在本机，旧数据默认 1 小时）；选手动时只在点菜单栏「刷新」时检查，手动刷新不受间隔限制；跨过午夜后无论间隔多久都会检查一次并更新天数。不联网、无账号，数据只存本机。
 
-**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、关联账号（选填，记这个会员绑的邮箱/手机号，同名订阅靠它区分）、开始日期（选填，多年期或提前续费时填上剩余价值才准）、到期日、价格、币种、周期、分类、类型和续费方式即可添加；开始日期和到期日都可直接手动输入（如 `2028-01-06`，也认 `2028/1/6`），或点旁边日历选，选几年后的日期不用一个月一个月翻。搜索可按名称或关联账号搜，列表和到期通知都会显示账号。行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
+**用法**：下载 `subscriptions.bar` 双击安装。面板里填名称、关联账号（选填，记这个会员绑的邮箱/手机号，同名订阅靠它区分）、购买渠道（选填，官网/App Store/店名，续费时知道去哪续）、网址/地址（选填，续费网址在列表里点开直达，实体店填地址文字）、开始日期（选填，多年期或提前续费时填上剩余价值才准）、到期日、价格、币种、周期、分类、类型和续费方式即可添加；开始日期和到期日都可直接手动输入（如 `2028-01-06`，也认 `2028/1/6`），或点旁边日历选，选几年后的日期不用一个月一个月翻。搜索可按名称、关联账号或购买渠道搜，列表和到期通知都会显示账号与渠道。行内 ··· 菜单可编辑、续费、删除；可导入/导出 CSV。自带示例数据，一键清空。
+
+**v1.5.9**：新增选填「购买渠道」（官网/App Store/店名）和「网址/地址」（续费网址列表点开直达、实体地址只显示），列表显示、可搜索、CSV 导入导出带列、通知带渠道，旧数据自动补空值。
 
 **v1.5.8**：图标改 48 全幅纯色红底（去掉渐变，任务栏不再空白）。
 
@@ -56,7 +58,10 @@ not want to pay, and auto-renew items say they charge automatically.
 
 To add a subscription, enter its name, linked account (optional — the
 email or phone the membership is bound to, so same-name items stay
-distinguishable), start date (optional; set it for multi-year or
+distinguishable), purchase channel (optional — official site / App
+Store / shop name, so you know where to renew), link/address
+(optional — a renewal-page URL opens from the list; a physical shop
+can be plain address text), start date (optional; set it for multi-year or
 prepaid-early items so remaining value is exact), renewal date (both
 dates type directly, e.g. `2028-01-06` or `2028/1/6`, or pick from the
 calendar beside them — no more paging month by month for far-off
@@ -64,7 +69,7 @@ dates), price, currency
 (CNY, USD, EUR, HKD, JPY, GBP, TWD, KRW, AUD, CAD, SGD), cycle
 (weekly, monthly, quarterly, yearly, custom days, or one-off), category
 （会员 / VPS / 域名 / 软件 / 其他）, type (renewal or trial) and renewal mode
-(manual or auto-renew). Search by name or linked account, filter by category, and sort by
+(manual or auto-renew). Search by name, linked account or purchase channel, filter by category, and sort by
 due date, price or name from the toolbar. Open the ··· menu to edit,
 renew (advance one cycle; renewing a trial converts it to paid) or
 delete an item.
@@ -89,7 +94,8 @@ This is the point of the board:
 - If this board is published to a registry, the registry copy contains the
   samples and nothing else. Your own list never leaves your device.
 - Reminders are local desktop notifications. No bot, no cloud service, no
-  network at all — the board declares no network permissions.
+  network at all — the board declares no network permissions. The only
+  shell use is opening a renewal URL you typed yourself, when you tap it.
 
 ## Money
 
@@ -115,6 +121,11 @@ No key, no login, no setup.
 ![Panel list, dark](previews/preview-dark.png)
 
 ## Version history
+
+- **1.5.9** — Optional purchase channel (official site / App Store /
+  shop name) and link/address (renewal URL opens from the list,
+  plain address text just shows); shown in the list, searchable, in
+  CSV import/export and in notifications. Old data defaults to empty.
 
 - **1.5.6** — Removed a brand mention from a code comment; no
   functional change.
